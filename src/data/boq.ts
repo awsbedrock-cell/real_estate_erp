@@ -1,0 +1,38 @@
+// Entity: Contract BOQ (infra) — PS03 - Infra Project Execution. Generated from the BPML prototype; edit rows freely, keep field names.
+import type { EntitySpec } from '../lib/validation'
+import type { EntityMeta, RuleSpec } from './types'
+
+export interface BoqItem {
+  boqItem: string
+  contract: string
+  description: string
+  unit: string
+  contractQty: number
+  rate: number
+  chainage: string
+  version: string
+  executedQty: number
+  status: string
+  createdBy: string
+  createdOn: string
+  changedOn: string
+}
+
+export const boqMeta: EntityMeta = {"key":"boq","file":"boq","type":"BoqItem","title":"Contract BOQ (infra)","module":"PS","area":"PS03 - Infra Project Execution","idField":"boqItem","master":true,"report":false,"transactional":false,"origins":["SD03A02-01","SD03A02-02","SD03A02-03","SD03A02-04","SD03B01-01","SD03B01-02","SD03B01-03","SD03B01-04","SD03B01-05","PS03A01-01","PS03C01-01","PS03C01-02","PS03C01-03","PS03C01-04"],"fields":[{"name":"boqItem","label":"BOQ item","kind":"text"},{"name":"contract","label":"Contract","kind":"ref","ref":"infracon"},{"name":"description","label":"Description","kind":"text"},{"name":"unit","label":"Unit","kind":"pick","options":["cu.m","sq.m","MT","rm","each"]},{"name":"contractQty","label":"Contract qty","kind":"qty"},{"name":"rate","label":"Rate ₹","kind":"money"},{"name":"chainage","label":"Chainage","kind":"text"},{"name":"version","label":"Version","kind":"pick","options":["V1","V2 (variation)"]},{"name":"executedQty","label":"Executed qty","kind":"qty"},{"name":"status","label":"Status","kind":"st","options":["Active"]},{"name":"createdBy","label":"Created by","kind":"person","audit":true},{"name":"createdOn","label":"Created on","kind":"date","audit":true},{"name":"changedOn","label":"Changed on","kind":"date","audit":true}]}
+
+export const boqSpec: EntitySpec = {"boqItem":{"label":"BOQ item","required":true},"contract":{"label":"Contract"},"description":{"label":"Description","required":true},"unit":{"label":"Unit","enum":["cu.m","sq.m","MT","rm","each"]},"contractQty":{"label":"Contract qty","type":"number","min":0},"rate":{"label":"Rate ₹","type":"money","min":0},"chainage":{"label":"Chainage"},"version":{"label":"Version","enum":["V1","V2 (variation)"]},"executedQty":{"label":"Executed qty","type":"number","min":0},"status":{"label":"Status","enum":["Active"]}}
+
+export const boqRules: RuleSpec[] = [{"origin":"SD03B01-03","id":"R-SD-26","cls":"field validation","kind":"guard","title":"Certified not above submitted","logic":"Client-certified value cannot exceed the submitted RA value; executed qty cannot exceed contract qty unless a variation (V2) is approved.","on":"save","check":"executedWithinContract","field":"executedQty"},{"origin":"SD03A02-01","id":"BOQ-KEY","cls":"numbering","kind":"unique","title":"BOQ item is the key","logic":"Entered by user, must be unique","fields":["boqItem"]},{"origin":"SD03A02-01","id":"BOQ-SPEC","cls":"field validation","kind":"spec","title":"Field formats and mandatory fields","logic":"Every field checked against the entity spec (lib/validation.ts) on save"},{"origin":"SD03A02-01","id":"BOQ-FLOW","cls":"status flow","kind":"flow","field":"status","states":["Active"],"title":"Status flow","logic":"Active"},{"origin":"SD03A02-01","id":"BOQ-REQ","cls":"completeness / maker-checker","kind":"spec","title":"Complete before save","logic":"All mandatory fields filled before save"},{"origin":"SD03A02-01","id":"BOQ-XREF","cls":"cross-entity effects","kind":"effect","check":"logOnRefs","title":"Activity logged on linked records","logic":"Save or status change is written to the change log of Infra client contracts"},{"origin":"SD03A02-01","id":"BOQ-WB","cls":"cross-entity effects","kind":"effect","check":"workbench","title":"Workbench updates linked records","logic":"Actions on the workbench screen post stock, documents and status on related entities"},{"origin":"SD03A02-01","id":"BOQ-RBAC","cls":"access","kind":"access","title":"Role-based access","logic":"Rights from the BPML role of each activity: Infra Billing, Site Engineer"},{"origin":"SD03A02-01","id":"BOQ-AUDIT","cls":"audit / versioning","kind":"effect","check":"auditTrail","title":"Change log","logic":"Created by / on and changed on kept; every change logged"},{"origin":"SD03A02-01","id":"BOQ-REF-contract","cls":"referential integrity","kind":"guard","on":"save","check":"refExists","field":"contract","ref":"infracon","title":"Contract must exist","logic":"Contract must exist in Infra client contracts; referenced records cannot be deleted"},{"origin":"SD03A02-01","id":"BOQ-UNIQ","cls":"idempotency / duplicates","kind":"unique","fields":["boqItem"],"title":"Unique BOQ item","logic":"Duplicate keys are rejected"}]
+
+export const boqRows: BoqItem[] = [
+  {"boqItem":"BOQ-1.01","contract":"IC11","description":"Clearing and grubbing","unit":"sq.m","contractQty":412000,"rate":18,"chainage":"Km 0+000 – 4+200","version":"V1","executedQty":403760,"status":"Active","createdBy":"S. Srivastava","createdOn":"2026-09-14","changedOn":"2026-11-21"},
+  {"boqItem":"BOQ-2.01","contract":"IC11","description":"Embankment with borrow earth","unit":"cu.m","contractQty":386000,"rate":420,"chainage":"Km 1+000 – 5+200","version":"V1","executedQty":331960,"status":"Active","createdBy":"V. Mehrotra","createdOn":"2026-08-20","changedOn":"2026-11-23"},
+  {"boqItem":"BOQ-2.04","contract":"IC11","description":"Sub-grade","unit":"cu.m","contractQty":142000,"rate":510,"chainage":"Km 2+000 – 6+200","version":"V2 (variation)","executedQty":102240,"status":"Active","createdBy":"A. Kapoor","createdOn":"2026-10-23","changedOn":"2026-11-18"},
+  {"boqItem":"BOQ-3.01","contract":"IC11","description":"Granular sub-base (GSB)","unit":"cu.m","contractQty":96000,"rate":1620,"chainage":"Km 3+000 – 7+200","version":"V1","executedQty":39360,"status":"Active","createdBy":"M. Tandon","createdOn":"2026-09-28","changedOn":"2026-11-27"},
+  {"boqItem":"BOQ-3.02","contract":"IC11","description":"Wet mix macadam (WMM)","unit":"cu.m","contractQty":88000,"rate":1880,"chainage":"Km 4+000 – 8+200","version":"V1","executedQty":29040,"status":"Active","createdBy":"R. Malhotra","createdOn":"2026-12-13","changedOn":"2026-12-01"},
+  {"boqItem":"BOQ-4.01","contract":"IC11","description":"Dense bituminous macadam (DBM)","unit":"cu.m","contractQty":42000,"rate":8400,"chainage":"Km 5+000 – 9+200","version":"V1","executedQty":5040,"status":"Active","createdBy":"T. Khanna","createdOn":"2026-11-22","changedOn":"2026-11-20"},
+  {"boqItem":"BOQ-4.02","contract":"IC11","description":"Bituminous concrete (BC)","unit":"cu.m","contractQty":18500,"rate":9800,"chainage":"Km 6+000 – 10+200","version":"V1","executedQty":0,"status":"Active","createdBy":"R. Malhotra","createdOn":"2026-12-10","changedOn":"2026-12-05"},
+  {"boqItem":"BOQ-6.01","contract":"IC11","description":"Box culverts","unit":"each","contractQty":34,"rate":2850000,"chainage":"Km 7+000 – 11+200","version":"V1","executedQty":21,"status":"Active","createdBy":"A. Kapoor","createdOn":"2026-09-06","changedOn":"2026-11-20"},
+  {"boqItem":"BOQ-6.03","contract":"IC11","description":"Minor bridges","unit":"each","contractQty":4,"rate":48000000,"chainage":"Km 8+000 – 12+200","version":"V1","executedQty":1,"status":"Active","createdBy":"R. Malhotra","createdOn":"2026-09-21","changedOn":"2026-12-01"},
+  {"boqItem":"BOQ-8.01","contract":"IC11","description":"Road marking and signage","unit":"rm","contractQty":28400,"rate":420,"chainage":"Km 9+000 – 13+200","version":"V1","executedQty":0,"status":"Active","createdBy":"H. Saxena","createdOn":"2026-10-26","changedOn":"2026-11-25"}
+]

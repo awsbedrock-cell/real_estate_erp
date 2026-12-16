@@ -1,0 +1,44 @@
+// Session store: role, plant, brand override, audit log, fired rules, toasts, number ranges.
+import { useSyncExternalStore } from 'react'
+import { brand } from '../config/brand'
+import { persist } from '../lib/persist'
+import { DEMO, ROLE } from '../data/codes'
+
+export interface LogEntry { ts: string; user: string; action: string; obj: string; detail: string }
+export interface DocEntry { type: string; no: string; ref: string; detail: string; m: string; ts: string }
+export interface FiredRule { id: string; ok: boolean | 'warn'; msg: string; title: string; ts: string }
+export interface Toast { id: number; msg: string; tone: 'ok' | 'warn' | 'bad' }
+
+export const session = {
+  role: ROLE.Superadmin as string,
+  plant: DEMO.AllPlants as string,
+  company: persist.get('company') || brand.name,
+  log: [] as LogEntry[],
+  docs: [] as DocEntry[],
+  fired: [] as FiredRule[],
+  toasts: [] as Toast[],
+  seq: {} as Record<string, number>,
+  walk: {} as Record<string, number>,
+  walkDocs: {} as Record<string, string>,
+}
+
+let version = 0
+const subs = new Set<() => void>()
+export const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f) } }
+export const commit = () => { version++; subs.forEach(f => f()) }
+/** Re-render on any store change (entity rows or session). */
+export const useStore = () => useSyncExternalStore(subscribe, () => version)
+
+const stamp = () => new Date().toLocaleTimeString('en-IN')
+export function audit(action: string, obj: string, detail = '') { session.log.unshift({ ts: stamp(), user: session.role, action, obj, detail }) }
+export function addDoc(type: string, no: string, ref: string, detail: string, m: string) { session.docs.unshift({ type, no, ref, detail, m, ts: stamp() }); audit('Created ' + type, no, detail) }
+export function recordRule(id: string, ok: boolean | 'warn', msg: string, title: string) { session.fired.unshift({ id, ok, msg, title, ts: stamp() }) }
+export function nextNo(prefix: string, start = 50000) { session.seq[prefix] = (session.seq[prefix] || start) + 1; return prefix + session.seq[prefix] }
+let tid = 0
+export function toast(msg: string, tone: Toast['tone'] = 'ok') {
+  const t = { id: ++tid, msg, tone }; session.toasts.push(t); commit()
+  setTimeout(() => { session.toasts = session.toasts.filter(x => x.id !== t.id); commit() }, tone === 'bad' ? 7000 : 4200)
+}
+export function setRole(r: string) { session.role = r; commit() }
+export function setPlant(p: string) { session.plant = p; commit() }
+export function setCompany(name: string) { session.company = name; persist.set('company', name); commit() }

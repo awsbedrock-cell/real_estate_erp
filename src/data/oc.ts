@@ -1,0 +1,27 @@
+// Entity: Occupancy certificates — SD01 - Unit Sales. Generated from the BPML prototype; edit rows freely, keep field names.
+import type { EntitySpec } from '../lib/validation'
+import type { EntityMeta, RuleSpec } from './types'
+
+export interface OccupancyCertificate {
+  oc: string
+  project: string
+  tower: string
+  appliedOn: string
+  receivedOn: string
+  authority: string
+  possessionMilestoneBilled: string
+  status: string
+  createdBy: string
+  createdOn: string
+  changedOn: string
+}
+
+export const ocMeta: EntityMeta = {"key":"oc","file":"oc","type":"OccupancyCertificate","title":"Occupancy certificates","module":"SD","area":"SD01 - Unit Sales","idField":"oc","master":false,"report":false,"transactional":true,"origins":["SD01B01-29","CR02C01-01","CR02C02-01","CR02C02-02","CR02E01-01","CR02E01-02"],"fields":[{"name":"oc","label":"OC","kind":"id","prefix":"OC"},{"name":"project","label":"Project","kind":"plant"},{"name":"tower","label":"Tower","kind":"ref","ref":"tower"},{"name":"appliedOn","label":"Applied on","kind":"date"},{"name":"receivedOn","label":"Received on","kind":"date"},{"name":"authority","label":"Authority","kind":"pick","options":["LDA","GDA"]},{"name":"possessionMilestoneBilled","label":"Possession milestone billed","kind":"bool","options":["Yes","No"]},{"name":"status","label":"Status","kind":"st","options":["Applied","Received"]},{"name":"createdBy","label":"Created by","kind":"person","audit":true},{"name":"createdOn","label":"Created on","kind":"date","audit":true},{"name":"changedOn","label":"Changed on","kind":"date","audit":true}]}
+
+export const ocSpec: EntitySpec = {"oc":{"label":"OC","required":true},"project":{"label":"Project","required":true},"tower":{"label":"Tower","required":true},"appliedOn":{"label":"Applied on","type":"date"},"receivedOn":{"label":"Received on","type":"date"},"authority":{"label":"Authority","enum":["LDA","GDA"]},"possessionMilestoneBilled":{"label":"Possession milestone billed","enum":["Yes","No"]},"status":{"label":"Status","enum":["Applied","Received"]}}
+
+export const ocRules: RuleSpec[] = [{"origin":"SD01B01-29","id":"R-SD-18","cls":"status flow","kind":"policy","title":"Possession only after OC","logic":"Offer of possession only after the occupancy / completion certificate is received for that tower or phase."},{"origin":"CR02C02-01","id":"R-SD-19","cls":"completeness / maker-checker","kind":"policy","title":"Handover checklist","logic":"Handover only when dues and interest are nil, pre-possession snags are closed and the registry is done."},{"origin":"SD01B01-29","id":"OC-NUM","cls":"numbering","kind":"numbering","title":"Auto number OC","logic":"Next number = highest OC… + 1, gap-free","field":"oc","prefix":"OC","start":10},{"origin":"SD01B01-29","id":"OC-SPEC","cls":"field validation","kind":"spec","title":"Field formats and mandatory fields","logic":"Every field checked against the entity spec (lib/validation.ts) on save"},{"origin":"SD01B01-29","id":"OC-DATES","cls":"field validation","kind":"guard","on":"save","check":"dateOrder","field":"appliedOn","other":"receivedOn","title":"Received on not before Applied on","logic":"Received on ≥ Applied on"},{"origin":"SD01B01-29","id":"OC-FLOW","cls":"status flow","kind":"flow","field":"status","states":["Applied","Received"],"title":"Status flow","logic":"Applied → Received"},{"origin":"SD01B01-29","id":"OC-REQ","cls":"completeness / maker-checker","kind":"spec","title":"Complete before save","logic":"All mandatory fields filled before save"},{"origin":"SD01B01-29","id":"OC-AGE","cls":"computed / derived","kind":"compute","target":"daysInStatus","expr":{"op":"daysSince","args":["changedOn"]},"title":"Days in current status","logic":"Today − changed on"},{"origin":"SD01B01-29","id":"OC-XREF","cls":"cross-entity effects","kind":"effect","check":"logOnRefs","title":"Activity logged on linked records","logic":"Save or status change is written to the change log of Towers and phases"},{"origin":"SD01B01-29","id":"OC-WB","cls":"cross-entity effects","kind":"effect","check":"workbench","title":"Workbench updates linked records","logic":"Actions on the workbench screen post stock, documents and status on related entities"},{"origin":"SD01B01-29","id":"OC-AGEING","cls":"time-based jobs","kind":"flag","check":"openTooLong","field":"status","value":30,"title":"Open more than 30 days","logic":"Open / pending records older than 30 days are flagged"},{"origin":"SD01B01-29","id":"OC-RBAC","cls":"access","kind":"access","title":"Role-based access","logic":"Rights from the BPML role of each activity: CRM Executive, Possession Team"},{"origin":"SD01B01-29","id":"OC-AUDIT","cls":"audit / versioning","kind":"effect","check":"auditTrail","title":"Change log","logic":"Created by / on and changed on kept; every change logged"},{"origin":"SD01B01-29","id":"OC-REF-tower","cls":"referential integrity","kind":"guard","on":"save","check":"refExists","field":"tower","ref":"tower","title":"Tower must exist","logic":"Tower must exist in Towers and phases; referenced records cannot be deleted"},{"origin":"SD01B01-29","id":"OC-UNIQ","cls":"idempotency / duplicates","kind":"unique","fields":["oc"],"title":"Unique OC","logic":"Duplicate keys are rejected"}]
+
+export const ocRows: OccupancyCertificate[] = [
+  {"oc":"OC11","project":"1102","tower":"AV-P1","appliedOn":"2026-08-28","receivedOn":"2026-11-01","authority":"LDA","possessionMilestoneBilled":"Yes","status":"Received","createdBy":"T. Khanna","createdOn":"2026-10-13","changedOn":"2026-11-25"}
+]

@@ -1,0 +1,32 @@
+/* THE design truth. Colours are RGB triplets consumed by tailwind.config.js as rgb(var(--x) / alpha).
+   Palette: ivory paper, champagne sand, antique gold, deep onyx navigation. */
+:root {
+  --bg: 246 243 237;
+  --surface: 255 254 251;
+  --muted: 242 237 227;
+  --line: 229 222 209;
+  --ink: 27 29 31;
+  --subtle: 110 104 94;
+  --primary: 138 106 54;
+  --primary-soft: 214 191 143;
+  --primary-strong: 104 79 38;
+  --peach: 247 241 229;
+  --ok: 42 120 86;
+  --warn: 168 106 22;
+  --bad: 176 56 56;
+  --info: 58 86 132;
+  --scrim: 20 22 24;
+  --nav: 22 26 25;
+  --nav-2: 33 39 37;
+  --nav-ink: 233 225 208;
+  --nav-subtle: 158 150 132;
+  --gold: 201 168 106;
+  --radius-card: 14px;
+  --radius-ctl: 9px;
+  --shadow-card: 0 1px 2px rgb(27 29 31 / 0.04), 0 8px 24px rgb(104 79 38 / 0.06);
+  --shadow-pop: 0 18px 40px rgb(20 22 24 / 0.18);
+  --shadow-glow: 0 6px 16px rgb(138 106 54 / 0.28);
+  --font-sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --tile-ring: 250 246 238;
+}
