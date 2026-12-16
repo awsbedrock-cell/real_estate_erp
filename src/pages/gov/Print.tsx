@@ -19,7 +19,7 @@ type K = 'demand' | 'receipt' | 'allot' | 'po'
 function Letterhead({ title }: { title: string }) {
   return (
     <div className="mb-4 flex items-end justify-between border-b-2 border-primary-strong pb-3">
-      <div><div className="font-display text-[26px] font-semibold leading-none">{session.company}</div><div className="mt-1 text-[11px] uppercase tracking-[0.18em] text-subtle">{demoCompany.tagline}</div><div className="text-[11px] text-subtle">{demoCompany.address}</div></div>
+      <div><div className="font-logo text-[26px] font-semibold leading-none">{session.company}</div><div className="mt-1 text-[11px] uppercase tracking-[0.18em] text-subtle">{demoCompany.tagline}</div><div className="text-[11px] text-subtle">{demoCompany.address}</div></div>
       <div className="text-right"><div className="font-display text-[20px] font-semibold tracking-[0.12em] text-primary-strong">{title}</div><div className="text-[11px] text-subtle">{S.print.original}</div></div>
     </div>
   )

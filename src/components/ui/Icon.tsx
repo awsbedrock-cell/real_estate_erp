@@ -14,7 +14,7 @@ const P: Record<string, string> = {
   tower: 'M4 21V7l6-3v17M10 21V9l10 3v9M3 21h18M7 9v.01M7 13v.01M7 17v.01M14 14h2M14 17h2', key: 'M15 7a4 4 0 1 0-3.9 5L4 19v2h3v-2h2v-2h2l1.1-1.1A4 4 0 0 0 15 7zM16 6.5h.01',
   store: 'M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11v10h14V11M10 21v-5h4v5', land: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
   coin: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 8h6M9 11h6M13 8c2 0 2 3 0 3l-3 0 4 5', grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', hat: 'M4 16a8 8 0 0 1 16 0M2 16h20v3H2zM10 8V5h4v3',
-  spark: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z', bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0', spark: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z', bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
 }
 export function Icon({ name, className = 'h-4 w-4' }: { name: string; className?: string }) {
   return (

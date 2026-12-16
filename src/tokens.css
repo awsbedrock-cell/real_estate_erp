@@ -1,32 +1,49 @@
 /* THE design truth. Colours are RGB triplets consumed by tailwind.config.js as rgb(var(--x) / alpha).
-   Palette: ivory paper, champagne sand, antique gold, deep onyx navigation. */
+   Palette: frosted gray panel over a dusk skyline, charcoal tiles, sage accents. */
 :root {
-  --bg: 246 243 237;
-  --surface: 255 254 251;
-  --muted: 242 237 227;
-  --line: 229 222 209;
-  --ink: 27 29 31;
-  --subtle: 110 104 94;
-  --primary: 138 106 54;
-  --primary-soft: 214 191 143;
-  --primary-strong: 104 79 38;
-  --peach: 247 241 229;
-  --ok: 42 120 86;
-  --warn: 168 106 22;
-  --bad: 176 56 56;
-  --info: 58 86 132;
+  --bg: 236 236 233;
+  --panel: 243 243 241;
+  --surface: 255 255 255;
+  --muted: 240 240 237;
+  --line: 228 228 224;
+  --ink: 33 36 41;
+  --subtle: 128 131 136;
+  --primary: 43 46 51;
+  --primary-soft: 205 211 188;
+  --primary-strong: 26 28 32;
+  --peach: 238 241 230;
+  --dark: 43 46 51;
+  --dark-2: 58 62 68;
+  --sage: 205 211 188;
+  --sage-ink: 96 106 74;
+  --ok: 52 140 92;
+  --warn: 176 118 30;
+  --bad: 196 76 70;
+  --info: 70 98 140;
   --scrim: 20 22 24;
-  --nav: 22 26 25;
-  --nav-2: 33 39 37;
-  --nav-ink: 233 225 208;
-  --nav-subtle: 158 150 132;
-  --gold: 201 168 106;
+  --nav: 243 243 241;
+  --nav-2: 232 232 228;
+  --nav-ink: 33 36 41;
+  --nav-subtle: 128 131 136;
+  --gold: 43 46 51;
+  /* skyline illustration */
+  --sky-top: 74 105 150;
+  --sky-mid: 154 177 204;
+  --sky-low: 236 205 168;
+  --bldg-far: 128 146 170;
+  --bldg-mid: 86 101 122;
+  --bldg-near: 52 61 75;
+  --bldg-hi: 196 206 220;
+  --window: 255 214 150;
+  --steel: 214 220 228;
+  --steel-dark: 120 132 148;
   --radius-card: 14px;
   --radius-ctl: 9px;
-  --shadow-card: 0 1px 2px rgb(27 29 31 / 0.04), 0 8px 24px rgb(104 79 38 / 0.06);
-  --shadow-pop: 0 18px 40px rgb(20 22 24 / 0.18);
-  --shadow-glow: 0 6px 16px rgb(138 106 54 / 0.28);
-  --font-sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
-  --tile-ring: 250 246 238;
+  --shadow-card: 0 1px 2px rgb(33 36 41 / 0.04);
+  --shadow-pop: 0 24px 60px rgb(20 26 38 / 0.28);
+  --shadow-glow: 0 4px 12px rgb(43 46 51 / 0.22);
+  --font-sans: 'Inter Tight', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-logo: 'Cormorant Garamond', Georgia, serif;
+  --tile-ring: 246 246 244;
 }

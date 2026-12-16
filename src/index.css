@@ -6,8 +6,8 @@
 @layer base {
   html { color-scheme: light; }
   body { @apply bg-bg text-ink font-sans text-sm antialiased; }
-  h1 { @apply font-display text-[28px] font-semibold leading-tight tracking-normal; }
-  h2 { @apply text-[15px] font-semibold tracking-tight; }
+  h1 { @apply font-display text-[26px] font-normal leading-tight tracking-tight; }
+  h2 { @apply text-[15px] font-medium tracking-tight; }
   h3 { @apply text-sm font-bold; }
   input, select, textarea { @apply rounded-ctl border border-line bg-surface px-2.5 py-1.5 text-sm text-ink outline-none focus:ring-2 focus:ring-primary/50; min-height: 34px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

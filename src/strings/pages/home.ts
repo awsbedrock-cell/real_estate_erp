@@ -1,5 +1,10 @@
 // Copy for overview, approvals, KPI, document log, coverage, rules, RBAC, gaps, upload, print and walker.
 export const homeText = {
+  dash: {
+    sales: 'Total sales booked', growth: 'Collected this quarter', closures: 'Total bookings', vsQ: 'vs last quarter', target: 'Collections vs demand', monthly: 'Monthly', trend: 'Collections and demand by month (₹ Cr)', targetSub: 'Demand ₹{t} Cr',
+    views: 'Inquiries and site visits', last30: 'Last 30 days', listing: 'Active listing', search: 'Search', property: 'Property', type: 'Type', units: 'Units', cost: 'From', leads: 'Active leads', viewsCol: 'Inquiries', status: 'Status', available: 'Available', soldOut: 'Sold out',
+    deal: 'Completed deals', thisMonth: 'This quarter', perf: 'Property performance', perfSales: 'Sales this quarter', perfSold: 'Inventory sold', overview: 'Portfolio overview', leased: 'Leased',
+  },
   overview: {
     kicker: 'Portfolio · {date}', sub: 'Residences, villas, retail and infrastructure – live from sample data. Signed in as {role}.', runScenario: 'Walk the real estate cycle', book: 'Open booking desk',
     sales: 'Sales booked', salesHint: '{n} active bookings', coll: 'Collection efficiency', overdueHint: '{amt} overdue', inventory: 'Inventory sold', invHint: '{s} of {n} units', escrow: 'RERA escrow', escrowHint: '70% of collections moved',

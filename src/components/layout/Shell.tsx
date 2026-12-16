@@ -12,8 +12,10 @@ import { bpmlActivities } from '../../data/bpml'
 import { l5ToScreen } from '../../data/traceability'
 import { glossary } from '../../data/glossary'
 import { govText } from '../../strings/pages/gov'
-import { DEMO } from '../../data/codes'
+import { DEMO, ST } from '../../data/codes'
 import { plantRows as projectRows } from '../../data/plant'
+import { approvalRows } from '../../data/approval'
+import { Skyline } from '../art/Skyline'
 
 function pageTitle(path: string) {
   if (path === '/') return { t: S.wb.home.title, s: S.nav.homeCrumb }
@@ -59,25 +61,35 @@ export function Shell() {
   useEffect(() => { setMenu(false); scrollToTop() }, [pathname])
   useEffect(() => onKeyDown(e => { if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); setSearch(true) } if (e.key === 'Escape') { setSearch(false); setHelp(false); setClient(false) } }), [])
   const pt = pageTitle(pathname)
-  const ib = 'grid h-[34px] w-[34px] flex-none place-items-center rounded-full border border-line bg-surface text-ink'
-  const pill = 'min-h-[32px] rounded-pill border-line bg-peach text-[12.5px] font-medium text-primary-strong'
+  const ib = 'grid h-[36px] w-[36px] flex-none place-items-center rounded-full border border-line bg-surface text-ink'
+  const pill = 'min-h-[34px] rounded-pill border-line bg-surface text-[12.5px] text-ink'
+  const pending = approvalRows.filter(a => a.st === ST.Pending).length
   return (
-    <div className="grid gap-4 p-2.5 sm:p-3 lg:grid-cols-[270px_minmax(0,1fr)] lg:p-4">
+    <div className="min-h-screen p-1.5 sm:p-4 lg:p-7">
+      <Skyline />
+      <div className="mx-auto grid max-w-[1560px] gap-4 rounded-[22px] border border-white/40 bg-panel/95 p-2.5 shadow-pop backdrop-blur-md sm:p-3.5 lg:grid-cols-[244px_minmax(0,1fr)] lg:p-5">
       <Sidebar open={menu} onClose={() => setMenu(false)} onClient={() => { setName(session.company); setClient(true) }} />
       <main className="min-w-0">
-        <header className="sticky top-2 z-20 mb-3 flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface px-2.5 py-2 shadow-card lg:top-4 lg:flex-nowrap lg:px-3.5 lg:py-2.5">
-          <button type="button" className={`${ib} rounded-ctl lg:hidden`} onClick={() => setMenu(true)} aria-label={S.nav.menu}><Icon name="menu" /></button>
-          <div className="min-w-0 flex-[1_1_calc(100%-150px)] lg:max-w-[260px] lg:flex-none"><b className="block truncate font-display text-[19px] font-semibold leading-tight">{pt.t}</b><span className="block truncate text-[11.5px] text-subtle">{pt.s}</span></div>
+        <header className="sticky top-1.5 z-20 mb-4 flex flex-wrap items-center gap-2 rounded-card bg-panel/90 px-1 py-1.5 backdrop-blur lg:top-7 lg:flex-nowrap">
+          <button type="button" className={`${ib} lg:hidden`} onClick={() => setMenu(true)} aria-label={S.nav.menu}><Icon name="menu" /></button>
+          <div className="min-w-0 flex-[1_1_calc(100%-150px)] lg:max-w-[300px] lg:flex-none"><b className="block truncate text-[19px] font-normal leading-tight tracking-tight">{pt.t}</b><span className="block truncate text-[11.5px] text-subtle">{pt.s}</span></div>
+          <button type="button" onClick={() => setSearch(true)} title={S.nav.search} className="order-6 inline-flex h-[36px] flex-[1_1_100%] items-center gap-2 rounded-pill border border-line bg-surface px-3.5 text-[13px] text-subtle lg:order-none lg:ml-4 lg:w-[280px] lg:flex-none"><Icon name="search" />{S.search.short}</button>
           <span className="hidden flex-1 lg:block" />
-          <Link to="/docs" className={`inline-flex h-[34px] flex-none items-center gap-1.5 rounded-pill border px-3 text-[12.5px] font-semibold ${pathname === '/docs' ? 'border-primary bg-primary text-white' : 'border-line bg-surface text-primary-strong'}`}><Icon name="doc" />{govText.ba.docs}</Link>
-          <button type="button" className={ib} onClick={() => setSearch(true)} title={S.nav.search}><Icon name="search" /></button>
-          <button type="button" className={`${ib} font-bold text-primary-strong`} onClick={() => setHelp(true)} title={S.nav.help}>?</button>
-          <Select className={`${pill} order-5 flex-[1_1_calc(50%-8px)] lg:order-none lg:max-w-[200px] lg:flex-none`} value={session.plant} onChange={e => setPlant(e.target.value)}
+          <Link to="/docs" className={`inline-flex h-[36px] flex-none items-center gap-1.5 rounded-pill border px-3 text-[12.5px] font-medium ${pathname === '/docs' ? 'border-dark bg-dark text-white' : 'border-line bg-surface text-ink'}`}><Icon name="doc" />{govText.ba.docs}</Link>
+          <button type="button" className={`${ib} font-semibold`} onClick={() => setHelp(true)} title={S.nav.help}>?</button>
+          <Link to="/w/approvals" title={S.nav.approvals} className="relative grid h-[36px] w-[36px] flex-none place-items-center rounded-full bg-dark text-white"><Icon name="bell" />{pending > 0 && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-panel bg-ok" />}</Link>
+          <Select className={`${pill} order-5 flex-[1_1_calc(50%-8px)] lg:order-none lg:max-w-[190px] lg:flex-none`} value={session.plant} onChange={e => setPlant(e.target.value)}
             options={[{ value: DEMO.AllPlants, label: S.nav.allPlantsConsolidated }, ...projectRows.map(p => ({ value: p.projectCode, label: `${p.projectCode} – ${p.projectName.split(' — ')[0]}` }))]} title={S.nav.project} />
-          <Select className={`${pill} order-5 flex-[1_1_calc(50%-8px)] lg:order-none lg:max-w-[200px] lg:flex-none`} value={session.role} title={S.nav.role} onChange={e => setRole(e.target.value)} options={ROLE_LIST} />
+          <label className="order-5 flex flex-[1_1_calc(50%-8px)] items-center gap-2 lg:order-none lg:flex-none">
+            <span className="grid h-[36px] w-[36px] flex-none place-items-center rounded-full bg-sage text-[12px] font-semibold text-sage-ink">{session.role.split(' ').map(w => w[0]).join('').slice(0, 2)}</span>
+            <span className="min-w-0 leading-tight">
+              <select className="!min-h-0 max-w-[170px] border-0 bg-transparent p-0 text-[13px] font-medium text-ink focus:ring-0" value={session.role} title={S.nav.role} onChange={e => setRole(e.target.value)}>{ROLE_LIST.map(r => <option key={r} value={r}>{r}</option>)}</select>
+              <span className="block max-w-[170px] truncate text-[11px] text-subtle">{S.nav.switchRole}</span></span>
+          </label>
         </header>
         <Outlet />
       </main>
+      </div>
       <Modal open={search} onClose={() => setSearch(false)} title={S.search.screens}><SearchBox onDone={() => setSearch(false)} /></Modal>
       <Modal open={client} onClose={() => setClient(false)} title={S.client.title} actions={<><Button onClick={() => setClient(false)}>{S.client.cancel}</Button><Button variant="primary" onClick={() => { setCompany(name.trim() || session.company); setClient(false) }}>{S.client.save}</Button></>}>
         <p className="mb-2 text-subtle">{S.client.hint}</p><Input value={name} onChange={e => setName(e.target.value)} />

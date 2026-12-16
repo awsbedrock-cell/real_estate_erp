@@ -97,7 +97,7 @@ export function Booking() {
             {[[T.basic, cs.basic], [T.plc, cs.plc], [T.parking, cs.parking], [T.other, cs.other], [T.less, -cs.discount]].map(([l, v]) => <div key={String(l)} className="flex justify-between py-0.5 text-[13px]"><span>{l}</span><span className="tabular-nums">{money(v)}</span></div>)}
             <div className="mt-1 flex justify-between border-t border-line pt-1 font-semibold"><span>{T.agreement}</span><span className="tabular-nums">{money(cs.agreementValue)}</span></div>
             <div className="flex justify-between text-[13px]"><span>{fill(T.gst, { p: cs.gstPct })}</span><span className="tabular-nums">{money(cs.gst)}</span></div>
-            <div className="my-2 flex items-baseline justify-between rounded-ctl bg-nav px-3 py-2 text-nav-ink"><span className="text-xs uppercase tracking-[0.14em] text-nav-subtle">{T.total}</span><span className="font-display text-[26px] font-semibold text-gold">{money(cs.total)}</span></div>
+            <div className="my-2 flex items-baseline justify-between rounded-ctl bg-dark px-3 py-2 text-white"><span className="text-xs uppercase tracking-[0.14em] text-white/60">{T.total}</span><span className="font-display text-[26px] font-light text-white">{money(cs.total)}</span></div>
             <div className="flex justify-between text-[13px] text-subtle"><span>{T.perSqft}</span><span>{money(cs.agreementValue / u.superAreaSqFt)}</span></div>
             <div className="flex justify-between text-[13px] text-subtle"><span>{T.ifms}</span><span>{money(cs.ifms)}</span></div>
             <div className="flex justify-between text-[13px] font-semibold"><span>{T.bookingAmt}</span><span>{money(cs.bookingAmount * (1 + cs.gstPct / 100))}</span></div>

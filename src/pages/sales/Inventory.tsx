@@ -17,9 +17,9 @@ const CELL: Record<string, string> = {
   [ST.Available]: 'border-primary-soft bg-surface text-ink hover:border-primary',
   [ST.Hold]: 'border-warn/50 bg-warn/15 text-warn',
   [ST.Blocked]: 'border-line bg-line/60 text-subtle line-through',
-  [ST.Booked]: 'border-primary-strong/40 bg-primary-soft/40 text-primary-strong',
-  [ST.Sold]: 'border-nav/30 bg-nav/80 text-nav-ink',
-  [ST.Registered]: 'border-nav bg-nav text-gold',
+  [ST.Booked]: 'border-sage-ink/40 bg-sage text-sage-ink',
+  [ST.Sold]: 'border-dark/30 bg-dark-2 text-white',
+  [ST.Registered]: 'border-dark bg-dark text-sage',
   [ST.Possession]: 'border-ok/60 bg-ok/80 text-white',
 }
 export function Inventory() {
