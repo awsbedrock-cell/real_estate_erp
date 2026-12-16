@@ -47,3 +47,5 @@
   --font-logo: 'Cormorant Garamond', Georgia, serif;
   --tile-ring: 246 246 244;
 }
+/* Google brand colours for the sign-in mark (Google sign-in branding guidelines) */
+:root { --g-blue: 66 133 244; --g-red: 234 67 53; --g-yellow: 251 188 5; --g-green: 52 168 83; }

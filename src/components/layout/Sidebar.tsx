@@ -1,8 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ENTITIES, ENTITY_ORDER } from '../../data'
 import { GOV_MENU, MODULE_ICON, MODULE_ORDER, WORKBENCHES, entityPath, wbPath } from '../../config/navigation'
 import { S } from '../../strings'
-import { session, useStore } from '../../store/session'
+import { session, signOut, useStore } from '../../store/session'
 import { approvalRows } from '../../data/approval'
 import { Icon } from '../ui'
 import { DEMO, ST } from '../../data/codes'
@@ -27,7 +27,7 @@ function Group({ icon, label, open, children }: { icon: string; label: string; o
 }
 export function Sidebar({ open, onClose, onClient }: { open: boolean; onClose: () => void; onClient: () => void }) {
   useStore()
-  const { pathname } = useLocation()
+  const { pathname } = useLocation(); const nav = useNavigate()
   const pending = approvalRows.filter(a => a.st === ST.Pending).length
   const mod = (m: string) => {
     const wbs = WORKBENCHES.filter(w => w.module === m)
@@ -50,16 +50,17 @@ export function Sidebar({ open, onClose, onClient }: { open: boolean; onClose: (
           <svg viewBox="0 0 40 24" className="mb-1 h-5 w-9 flex-none text-nav-ink" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M1 23h38M8 23V10h7v13M15 23V4h8v19M23 23V13h6v10M19 4V1" /></svg>
         </div>
         <div className="flex-1 overflow-auto p-0.5">
-          <Item to="/" label={S.nav.dashboard} icon="home" active={pathname === '/'} />
+          <Item to="/dashboard" label={S.nav.dashboard} icon="home" active={pathname === '/dashboard'} />
           {MODULE_ORDER.map(mod)}
           <Item to={wbPath('approvals')} label={S.nav.approvals} icon="apr" active={pathname === wbPath('approvals')} extra={<span className="rounded-pill bg-sage px-2 text-xs text-sage-ink">{pending}</span>} />
           <Group icon="gov" label={S.nav.governance} open={govOpen}>{GOV_MENU.map(k => <Item key={k} to={wbPath(k)} label={S.wb[k].title} active={pathname === wbPath(k)} />)}</Group>
           {mod('ADM')}
         </div>
-        <button type="button" onClick={onClient} className="flex items-center gap-2.5 rounded-ctl border border-line bg-surface px-3 py-2 text-left hover:border-dark/30" title={S.nav.changeClient}>
-          <span className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full bg-sage text-xs font-semibold text-sage-ink">{session.role.split(' ').map(w => w[0]).join('').slice(0, 2)}</span>
-          <span className="min-w-0 flex-1"><b className="block text-[13px] text-nav-ink">{session.role}</b><span className="text-xs text-nav-subtle">{session.plant === DEMO.AllPlants ? S.nav.allPlants : session.plant}</span></span>
-        </button>
+        <div className="flex items-center gap-2.5 rounded-ctl border border-line bg-surface px-3 py-2">
+          {session.user?.picture ? <img src={session.user.picture} alt="" className="h-[30px] w-[30px] flex-none rounded-full object-cover" /> : <span className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full bg-sage text-xs font-semibold text-sage-ink">{(session.user?.name ?? session.role).split(' ').map(w => w[0]).join('').slice(0, 2)}</span>}
+          <button type="button" onClick={onClient} title={S.nav.changeClient} className="min-w-0 flex-1 text-left"><b className="block truncate text-[13px] text-nav-ink">{session.user?.name ?? session.role}</b><span className="block truncate text-xs text-nav-subtle">{session.user?.email ?? (session.plant === DEMO.AllPlants ? S.nav.allPlants : session.plant)}</span></button>
+          <button type="button" onClick={() => { signOut(); nav('/') }} className="rounded-pill border border-line px-2 py-1 text-[11.5px] hover:bg-muted" title={S.signOut}>{S.signOut}</button>
+        </div>
       </nav>
       {open && <div className="fixed inset-0 z-[79] bg-scrim/30 lg:hidden" onClick={onClose} />}
     </>

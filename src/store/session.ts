@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react'
 import { brand } from '../config/brand'
 import { persist } from '../lib/persist'
+import { auth, type AuthUser } from '../lib/auth'
 import { DEMO, ROLE } from '../data/codes'
 
 export interface LogEntry { ts: string; user: string; action: string; obj: string; detail: string }
@@ -13,6 +14,7 @@ export const session = {
   role: ROLE.Superadmin as string,
   plant: DEMO.AllPlants as string,
   company: persist.get('company') || brand.name,
+  user: auth.current() as AuthUser | null,
   log: [] as LogEntry[],
   docs: [] as DocEntry[],
   fired: [] as FiredRule[],
@@ -42,3 +44,5 @@ export function toast(msg: string, tone: Toast['tone'] = 'ok') {
 export function setRole(r: string) { session.role = r; commit() }
 export function setPlant(p: string) { session.plant = p; commit() }
 export function setCompany(name: string) { session.company = name; persist.set('company', name); commit() }
+export function signIn(u: AuthUser) { auth.save(u); session.user = u; audit('Signed in', u.email, u.provider); commit() }
+export function signOut() { auth.clear(); session.user = null; commit() }

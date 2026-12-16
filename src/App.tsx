@@ -4,6 +4,9 @@ import { Shell } from './components/layout/Shell'
 import { ENTITY_ORDER } from './data'
 import { entityPath } from './config/navigation'
 import { Dashboard } from './pages/Dashboard'
+import { Home } from './pages/public/Home'
+import { Login } from './pages/public/Login'
+import { RequireAuth } from './components/layout/RequireAuth'
 import { EntityPage } from './pages/EntityPage'
 import { DocsPage } from './pages/ModuleBook'
 import { Overview } from './pages/home/Overview'
@@ -41,8 +44,10 @@ export function App() {
   return (
     <HashRouter>
       <Routes>
-        <Route element={<Shell />}>
-          <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route element={<RequireAuth><Shell /></RequireAuth>}>
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/docs" element={<DocsPage />} />
           <Route path="/w/overview" element={<Overview />} />
           <Route path="/w/approvals" element={<Approvals />} />

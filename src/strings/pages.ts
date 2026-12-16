@@ -4,4 +4,5 @@ import { govText } from './pages/gov'
 import { salesText } from './pages/sales'
 import { buildText } from './pages/build'
 import { financeText } from './pages/finance'
-export const pages = { ...homeText, ...salesText, ...buildText, ...financeText, gov: govText }
+import { landingText } from './pages/landing'
+export const pages = { ...homeText, ...salesText, ...buildText, ...financeText, ...landingText, gov: govText }

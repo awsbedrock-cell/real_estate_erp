@@ -36,7 +36,7 @@ export const WORKBENCHES: Workbench[] = [
   { key: 'fin', module: 'FI', area: 'FI10 - Report' },
 ]
 export const GOV_MENU = ['kpi', 'walker', 'coverage', 'rules', 'rbac', 'gaps', 'upload', 'print', 'docs']
-export const wbPath = (k: string) => (k === 'home' ? '/' : `/w/${k}`)
+export const wbPath = (k: string) => (k === 'home' ? '/dashboard' : `/w/${k}`)
 export const entityPath = (k: string) => `/e/${k}`
 /** Screen target from the traceability map ('h-x' = workbench, otherwise entity key). */
 export const screenPath = (t: string) => (t.startsWith('h-') ? wbPath(t.slice(2)) : entityPath(t))

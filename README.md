@@ -52,6 +52,14 @@ entity rules (`params` / `formula`), never in screens. Screens call `lib/rules.t
 | Land | Owner bank name mismatch and a parcel still with Legal – advance blocked |
 | Approvals | Maker ≠ checker everywhere; CFO above ₹50 lakh; MD above 3% discount |
 
+## Home page and sign-in
+
+`#/` is the public home page, `#/login` the sign-in page; every app screen sits behind sign-in and starts at
+`#/dashboard`. With `VITE_GOOGLE_CLIENT_ID` set (`.env`, see `.env.example`), the sign-in page shows Google's
+official button through Google Identity Services (`src/lib/auth.ts`). Without it a clearly labelled demo
+sign-in is used and no Google call is made. The ID token is only decoded in the browser – verify it on a server
+before trusting it in production.
+
 ## Screens and routes
 
 Every route is listed in `src/App.tsx`. Hash routing is used so the build works on any static host.

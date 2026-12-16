@@ -18,7 +18,7 @@ import { approvalRows } from '../../data/approval'
 import { photoCredit, photos } from '../art/media'
 
 function pageTitle(path: string) {
-  if (path === '/') return { t: S.wb.home.title, s: S.nav.homeCrumb }
+  if (path === '/dashboard') return { t: S.wb.home.title, s: S.nav.homeCrumb }
   if (path === '/docs') return { t: govText.ba.all, s: govText.ba.allSub }
   const m = path.match(/^\/(w|e)\/(.+)$/)
   if (m?.[1] === 'w' && S.wb[m[2]]) { const w = WORKBENCHES.find(x => x.key === m[2]); return { t: S.wb[m[2]].title, s: `${S.modules[w?.module ?? 'HOME']} · ${w?.area ?? ''}` } }

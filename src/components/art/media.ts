@@ -9,6 +9,10 @@ import nycTowers from '../../assets/photos/listing-nyc-towers.jpg'
 import villaPool from '../../assets/photos/listing-villa-pool.jpg'
 import modernHouse from '../../assets/photos/listing-modern-house.jpg'
 import retail from '../../assets/photos/listing-retail.jpg'
+import mSales from '../../assets/photos/module-sales.jpg'
+import mBuild from '../../assets/photos/module-construction.jpg'
+import mLease from '../../assets/photos/module-leasing.jpg'
+import mFin from '../../assets/photos/module-finance.jpg'
 
 export interface Photo { src: string; alt: string }
 export const photos = {
@@ -25,4 +29,11 @@ export const listingPhotos: Record<string, Photo> = {
   'AV-P2': { src: modernHouse, alt: 'Modern house at dusk' },
   GAL: { src: retail, alt: 'Retail street with storefronts' },
 }
+/** Large photos for the home page module cards, in module order. */
+export const modulePhotos: Photo[] = [
+  { src: mSales, alt: 'Glass residential towers' },
+  { src: mBuild, alt: 'Skyscrapers under a clear sky' },
+  { src: mLease, alt: 'Retail street with storefronts and billboards' },
+  { src: mFin, alt: 'Modern villa with a pool' },
+]
 export const photoCredit = 'Photos: Unsplash'
