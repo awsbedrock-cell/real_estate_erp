@@ -44,5 +44,5 @@ export function toast(msg: string, tone: Toast['tone'] = 'ok') {
 export function setRole(r: string) { session.role = r; commit() }
 export function setPlant(p: string) { session.plant = p; commit() }
 export function setCompany(name: string) { session.company = name; persist.set('company', name); commit() }
-export function signIn(u: AuthUser) { auth.save(u); session.user = u; audit('Signed in', u.email, u.provider); commit() }
+export function signIn(u: AuthUser) { auth.save(u); session.user = u; if (u.role) session.role = u.role; audit('Signed in', u.email, u.provider); commit() }
 export function signOut() { auth.clear(); session.user = null; commit() }

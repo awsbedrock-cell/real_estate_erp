@@ -23,6 +23,7 @@ export const landingText = {
     welcome: 'Welcome back', sub: 'Sign in to open your portfolio dashboard.', google: 'Continue with Google', demoNote: 'Demo mode: signs you in as a sample user. Set VITE_GOOGLE_CLIENT_ID to use real Google sign-in.',
     or: 'or', name: 'Name', email: 'Work e-mail', demoBtn: 'Continue as this user', back: 'Back to home', terms: 'By continuing you agree to use sample data only.', quote: 'Project 1101 · Tower A reached its 15th slab this month.', signedIn: 'Signed in as {name}',
     demoName: 'Demo User', demoEmail: 'demo@shalimar.example',
+    password: 'Password', signInFailed: 'Sign-in failed — check e-mail and password',
   },
   signOut: 'Sign out',
 }
