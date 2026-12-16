@@ -38,7 +38,7 @@ export const salesText = {
   },
   pos: {
     oc: 'Occupancy / completion certificates', tower: 'Tower / phase', authority: 'Authority', duesDone: 'Dues and interest collected for {unit}', received: 'Received', list: 'Possession tracker', unit: 'Unit', cust: 'Customer', offer: 'Offer date', dues: 'Dues', snags: 'Snags', registry: 'Registry', handover: 'Hand over keys', handed: 'Keys for {unit} handed over · possession letter {no}',
-    clearSnags: 'Close snags', snagsClosed: 'Snags closed for {unit}', clearDues: 'Collect dues', registryDone: 'Mark registry done', registered: 'Registry done for {unit}', tickets: 'Service tickets', ticket: 'Ticket', category: 'Category', priority: 'Priority', opened: 'Opened', sla: 'SLA', offerCrest: 'Offer possession (The Crest, Tower A)', ocMissing: 'Tower A has no OC – possession cannot be offered',
+    clearSnags: 'Close snags', snagsClosed: 'Snags closed for {unit}', clearDues: 'Collect dues', registryDone: 'Mark registry done', registered: 'Registry done for {unit}', tickets: 'Service tickets', ticket: 'Ticket', category: 'Category', priority: 'Priority', opened: 'Opened', sla: 'SLA', offerTowerA: 'Offer possession (project 1101, Tower A)', ocMissing: 'Tower A has no OC – possession cannot be offered',
     kpiOffered: 'Offered', kpiHanded: 'Handed over', kpiOverdue: 'Overdue > 30 days', kpiReady: 'Ready',
   },
   lead: {

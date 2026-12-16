@@ -7,8 +7,10 @@ real estate cycle with 125 steps; 111 custom developments; 63 BRDs).
 Built to the `static-site-creation` rules: entity mock layer, declarative rules on entities,
 tokens, brand config, string layer, lib seams, executable gate.
 
-All data is sample data and resets on reload. The demo company is fictional (Aurum Estates);
-set your client's name in `.env` or from the sidebar card.
+Company and structure follow the workbook: Shalimar Corp, company codes 1100 / 1200 / 1400 / 1600, plant 1204
+(hotel), RE-FX cutover of ABT 35 and Mall 30 rental units (go-live 05.12.2026), ICICI / PNB / SBI bank integration,
+Cygnet GSP e-invoice, Pathfinder POS, HR-One payroll, ONE WORLD land register. Everything the workbook does not
+give (project names, buyers, tenants, amounts, GSTIN / PAN) is sample data and resets on reload.
 
 ## Run
 

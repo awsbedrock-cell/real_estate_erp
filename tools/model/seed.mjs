@@ -17,26 +17,26 @@ const vehicle = () => 'UP32' + pick(['AT', 'BN', 'HM', 'KR']) + ri(1000, 9999)
 // ---------- projects, towers, units, prices, plans ----------
 function units() {
   DB.tower = [
-    mk('tower', { tower: 'CR-A', project: '1101', floors: 24, units_per_floor: 4, configuration: '3 BHK + Study', construction_stage: '15th slab', last_slab_cast_on: dago(9), status: 'Active' }),
-    mk('tower', { tower: 'CR-B', project: '1101', floors: 24, units_per_floor: 4, configuration: '4 BHK', construction_stage: '10th slab', last_slab_cast_on: dago(6), status: 'Active' }),
-    mk('tower', { tower: 'CR-C', project: '1101', floors: 24, units_per_floor: 4, configuration: '4 BHK', construction_stage: '5th slab', last_slab_cast_on: dago(12), status: 'Active' }),
-    mk('tower', { tower: 'AV-P1', project: '1102', floors: 1, units_per_floor: 24, configuration: 'Villa plot', construction_stage: 'OC received', last_slab_cast_on: dago(120), status: 'Active' }),
-    mk('tower', { tower: 'AV-P2', project: '1102', floors: 1, units_per_floor: 16, configuration: 'Villa plot', construction_stage: 'Foundation', last_slab_cast_on: dago(30), status: 'Active' }),
+    mk('tower', { tower: 'T-A', project: '1101', floors: 24, units_per_floor: 4, configuration: '3 BHK + Study', construction_stage: '15th slab', last_slab_cast_on: dago(9), status: 'Active' }),
+    mk('tower', { tower: 'T-B', project: '1101', floors: 24, units_per_floor: 4, configuration: '4 BHK', construction_stage: '10th slab', last_slab_cast_on: dago(6), status: 'Active' }),
+    mk('tower', { tower: 'T-C', project: '1101', floors: 24, units_per_floor: 4, configuration: '4 BHK', construction_stage: '5th slab', last_slab_cast_on: dago(12), status: 'Active' }),
+    mk('tower', { tower: 'PL-P1', project: '1102', floors: 1, units_per_floor: 24, configuration: 'Villa plot', construction_stage: 'OC received', last_slab_cast_on: dago(120), status: 'Active' }),
+    mk('tower', { tower: 'PL-P2', project: '1102', floors: 1, units_per_floor: 16, configuration: 'Villa plot', construction_stage: 'Foundation', last_slab_cast_on: dago(30), status: 'Active' }),
   ]
   DB.unit = []
   const face = i => ['Park', 'Pool', 'Golf view', 'Corner'][i % 4]
-  for (const t of ['CR-A', 'CR-B', 'CR-C']) for (let f = 1; f <= 24; f++) for (let u = 1; u <= 4; u++) {
-    const pent = t === 'CR-C' && f >= 23
-    const type = t === 'CR-A' ? '3 BHK + Study' : pent ? 'Penthouse' : '4 BHK'
+  for (const t of ['T-A', 'T-B', 'T-C']) for (let f = 1; f <= 24; f++) for (let u = 1; u <= 4; u++) {
+    const pent = t === 'T-C' && f >= 23
+    const type = t === 'T-A' ? '3 BHK + Study' : pent ? 'Penthouse' : '4 BHK'
     const sup = type === '3 BHK + Study' ? 3150 : pent ? 6400 : 4250
     DB.unit.push(mk('unit', { unit: `${t}-${f}${String(u).padStart(2, '0')}`, project: '1101', tower: t, floor: f, type, carpet_area_sq_ft: Math.round(sup * 0.68), super_area_sq_ft: sup, facing: face(u - 1), base_rate_sq_ft: PARAMS.crestRate, plc_sq_ft: PARAMS.plc[face(u - 1)], covered_parking: pent ? 3 : 2, affordable_housing: 'No', hold_till: '', status: 'Available' }))
   }
-  for (const [ph, n] of [['AV-P1', 24], ['AV-P2', 16]]) for (let i = 1; i <= n; i++) {
+  for (const [ph, n] of [['PL-P1', 24], ['PL-P2', 16]]) for (let i = 1; i <= n; i++) {
     const big = i % 3 === 0; const sup = big ? 4500 : 2700
     DB.unit.push(mk('unit', { unit: `${ph}-${String(i).padStart(3, '0')}`, project: '1102', tower: ph, floor: 0, type: big ? 'Villa plot 500 sq.yd' : 'Villa plot 300 sq.yd', carpet_area_sq_ft: sup, super_area_sq_ft: sup, facing: i % 5 === 0 ? 'Corner' : 'Park', base_rate_sq_ft: PARAMS.villaRate, plc_sq_ft: i % 5 === 0 ? 200 : 300, covered_parking: 0, affordable_housing: 'No', hold_till: '', status: 'Available' }))
   }
   DB.parking = []
-  for (let i = 1; i <= 60; i++) DB.parking.push(mk('parking', { slot: `CR-B1-${String(i).padStart(3, '0')}`, project: '1101', level: i <= 30 ? 'B1' : 'B2', type: i % 6 === 0 ? 'EV-ready covered' : 'Covered', allotted_to_unit: '', price: PARAMS.parkingSlot, status: 'Available' }))
+  for (let i = 1; i <= 60; i++) DB.parking.push(mk('parking', { slot: `T-B1-${String(i).padStart(3, '0')}`, project: '1101', level: i <= 30 ? 'B1' : 'B2', type: i % 6 === 0 ? 'EV-ready covered' : 'Covered', allotted_to_unit: '', price: PARAMS.parkingSlot, status: 'Available' }))
   DB.price = [
     ['BSP-CR', '1101', 'Basic sale price', 'Per sq.ft. super area', PARAMS.crestRate, 'Yes'], ['PLC-PARK', '1101', 'PLC — park / pool facing', 'Per sq.ft. super area', 300, 'Yes'], ['PLC-GOLF', '1101', 'PLC — golf view', 'Per sq.ft. super area', 400, 'Yes'], ['PLC-CRNR', '1101', 'PLC — corner', 'Per sq.ft. super area', 200, 'Yes'],
     ['FLR-RISE', '1101', 'Floor rise above 4th floor', 'Per sq.ft. per floor', PARAMS.floorRise, 'Yes'], ['PARK-CVD', '1101', 'Covered car parking', 'Per slot', PARAMS.parkingSlot, 'Yes'], ['CLUB', '1101', 'Club membership', 'Lump sum', PARAMS.club, 'Yes'], ['PWR-BKP', '1101', 'Power back-up (10 kVA)', 'Lump sum', PARAMS.powerBackup, 'Yes'],
@@ -62,16 +62,16 @@ function units() {
 }
 
 // ---------- customers, bookings, demands, receipts ----------
-const STAGE_BILLED = { 'CR-A': 6, 'CR-B': 5, 'CR-C': 4, 'AV-P1': 6, 'AV-P2': 3 }
-const STAGE_DATE = { 'CR-A': [0, 0, 420, 300, 190, 70], 'CR-B': [0, 0, 330, 180, 60], 'CR-C': [0, 0, 160, 25], 'AV-P1': [0, 0, 380, 260, 150, 40], 'AV-P2': [0, 0, 30] }
+const STAGE_BILLED = { 'T-A': 6, 'T-B': 5, 'T-C': 4, 'PL-P1': 6, 'PL-P2': 3 }
+const STAGE_DATE = { 'T-A': [0, 0, 420, 300, 190, 70], 'T-B': [0, 0, 330, 180, 60], 'T-C': [0, 0, 160, 25], 'PL-P1': [0, 0, 380, 260, 150, 40], 'PL-P2': [0, 0, 30] }
 export const EDGE = {}
 function sales() {
-  DB.broker = [['Square Yards Lucknow', 'UPRERAAGT1201'], ['Anarock Advisory', 'UPRERAAGT1188'], ['PropTiger Partner', 'UPRERAAGT1355'], ['Awadh Realty', 'UPRERAAGT0901'], ['Nawab Estates', 'UPRERAAGT1450'], ['Prime Homes Gomti', 'UPRERAAGT1612']]
+  DB.broker = [['Channel partner A', 'RERA-AGENT-A'], ['Channel partner B', 'RERA-AGENT-B'], ['Channel partner C', 'RERA-AGENT-C'], ['Channel partner D', 'RERA-AGENT-D'], ['Channel partner E', 'RERA-AGENT-E'], ['Channel partner F', 'RERA-AGENT-F']]
     .map(([n, r], i) => mk('broker', { broker: 'CP' + (7001 + i), name: n, rera_agent_no: r, pan: pan('F'), commission: [2, 2.5, 2, 1.5, 2, 1.5][i], bookings_ytd: 0, status: i === 5 ? 'Blocked' : 'Active' }))
   DB.cust = []; DB.booking = []; DB.demand = []; DB.rcpt = []; DB.interest = []; DB.dunning = []; DB.loan = []; DB.agreement = []; DB.brokerage = []; DB.tds26 = []
   const plans = Object.fromEntries(['CLP-CR', 'DPP-CR', 'TLP-AV'].map(p => [p, DB.planline.filter(l => l.plan === p)]))
   let cn = 100000, so = 4100000, inv = 9100000, rc = 8800000, it = 600, dn = 3000, hl = 400, ag = 3100, bk = 100, tr = 500
-  const sold = { 'CR-A': 52, 'CR-B': 36, 'CR-C': 18, 'AV-P1': 16, 'AV-P2': 6 }
+  const sold = { 'T-A': 52, 'T-B': 36, 'T-C': 18, 'PL-P1': 16, 'PL-P2': 6 }
   let k = 0
   for (const [tw, n] of Object.entries(sold)) {
     const pool = DB.unit.filter(u => u.tower === tw).map(u => [rnd(), u]).sort((x, y) => x[0] - y[0]).map(x => x[1])
@@ -84,7 +84,7 @@ function sales() {
       const villa = u.project === '1102'
       const plan = villa ? 'TLP-AV' : k % 9 === 0 ? 'DPP-CR' : 'CLP-CR'
       const lines = plans[plan]
-      const maxAge = villa ? 560 : tw === 'CR-A' ? 540 : tw === 'CR-B' ? 400 : 220
+      const maxAge = villa ? 560 : tw === 'T-A' ? 540 : tw === 'T-B' ? 400 : 220
       const bdate = dago(ri(40, maxAge))
       const brk = rnd() < .45 ? DB.broker[ri(0, 4)] : null
       const scheme = !villa && rnd() < .25 ? DB.scheme[ri(0, 1)] : null
@@ -157,9 +157,9 @@ function sales() {
     }
   }
   // ---- edge cases on purpose ----
-  const crA = DB.booking.filter(b => b.unit.startsWith('CR-A'))
+  const crA = DB.booking.filter(b => b.unit.startsWith('T-A'))
   // 1) fresh booking, agreement not executed, 10% collected → RERA 10% guard blocks 2nd demand
-  const fresh = DB.unit.find(u => u.tower === 'CR-B' && u.status === 'Available' && u.floor === 18)
+  const fresh = DB.unit.find(u => u.tower === 'T-B' && u.status === 'Available' && u.floor === 18)
   {
     const name = 'Ishaan Singhania'; const c = mk('cust', { customer: 'C' + (++cn), name, co_applicant: 'Myra Singhania', pan: 'ABCPS4471Q', aadhaar_masked: 'XXXX XXXX 4471', mobile: '+91 9839012345', e_mail: 'ishaan.singhania@example.in', residency: 'Resident', gstin_b2b: '', home_loan_bank: 'HDFC Bank', status: 'Active' }); DB.cust.push(c)
     const sup = fresh.super_area_sq_ft; const basic = sup * PARAMS.crestRate; const plc = sup * fresh.plc_sq_ft + sup * PARAMS.floorRise * (fresh.floor - PARAMS.floorRiseFrom); const park = 2 * PARAMS.parkingSlot; const other = PARAMS.club + PARAMS.powerBackup; const agv = basic + plc + park + other; const gst = Math.round(agv * .05)
@@ -179,12 +179,12 @@ function sales() {
   { const fr = Math.round(sev.agreement_value * PARAMS.forfeitPct / 100); const br = DB.brokerage.find(x => x.sales_order === sev.sales_order); const brokerage = br && br.status === 'Paid' ? br.amount : 0; const intr = sev.interest_due; const gstRev = DB.demand.filter(d => d.sales_order === sev.sales_order).reduce((a, d) => a + Math.round(d.received / (1 + sev.gst_rate / 100) * sev.gst_rate / 100), 0)
     DB.cancel.push(mk('cancel', { cancellation: 'CXL501', sales_order: sev.sales_order, reason: 'Non-payment', received_till_date: sev.received, forfeiture: fr, brokerage_recovery: brokerage, interest_recovery: intr, gst_reversal_credit_note: gstRev, refund: Math.max(0, sev.received - fr - brokerage - intr), approver: 'Sales Head', status: 'Requested' })) }
   // 3) an older cancellation, already refunded — unit back in inventory
-  { const u = DB.unit.find(x => x.tower === 'CR-A' && x.status === 'Available' && x.floor === 11); DB.cancel.push(mk('cancel', { cancellation: 'CXL500', sales_order: 'SO4099871', reason: 'Loan rejected', received_till_date: 3912000, forfeiture: 1520000, brokerage_recovery: 0, interest_recovery: 0, gst_reversal_credit_note: 0, refund: 2392000, approver: 'Sales Head', status: 'Refunded' })); EDGE.releasedUnit = u.unit }
+  { const u = DB.unit.find(x => x.tower === 'T-A' && x.status === 'Available' && x.floor === 11); DB.cancel.push(mk('cancel', { cancellation: 'CXL500', sales_order: 'SO4099871', reason: 'Loan rejected', received_till_date: 3912000, forfeiture: 1520000, brokerage_recovery: 0, interest_recovery: 0, gst_reversal_credit_note: 0, refund: 2392000, approver: 'Sales Head', status: 'Refunded' })); EDGE.releasedUnit = u.unit }
   // 4) holds: one live, one expired hold
-  const avA = DB.unit.filter(u => u.tower === 'CR-A' && u.status === 'Available')
+  const avA = DB.unit.filter(u => u.tower === 'T-A' && u.status === 'Available')
   avA[0].status = 'Hold'; avA[0].hold_till = dfwd(1); EDGE.holdLive = avA[0].unit
   avA[1].status = 'Hold'; avA[1].hold_till = dago(2); EDGE.holdExpired = avA[1].unit
-  DB.unit.filter(u => u.tower === 'CR-C' && u.floor === 24).forEach(u => { if (u.status === 'Available') u.status = 'Blocked' })
+  DB.unit.filter(u => u.tower === 'T-C' && u.floor === 24).forEach(u => { if (u.status === 'Available') u.status = 'Blocked' })
   // 5) change requests
   const pick3 = DB.booking.filter(b => b.status === 'Registered').slice(3, 9)
   DB.chg = [
@@ -198,12 +198,12 @@ function sales() {
   // 6) unidentified receipt in suspense
   DB.rcpt.push(mk('rcpt', { receipt: 'RCT' + (++rc), customer: '', sales_order: '', receipt_date: dago(1), mode: 'RTGS', amount: 1875000, tds_194ia: 0, escrow_rera_70: 0, bank: 'ICICI Bank', utr_cheque_no: 'HDFC0034418871', status: 'Unidentified' }))
   // villas phase 1: OC received → possession
-  DB.oc = [mk('oc', { oc: 'OC11', project: '1102', tower: 'AV-P1', applied_on: dago(110), received_on: dago(45), authority: 'LDA', possession_milestone_billed: 'Yes', status: 'Received' }), mk('oc', { oc: 'OC12', project: '1101', tower: 'CR-A', applied_on: '', received_on: '', authority: 'LDA', possession_milestone_billed: 'No', status: 'Applied' })]
+  DB.oc = [mk('oc', { oc: 'OC11', project: '1102', tower: 'PL-P1', applied_on: dago(110), received_on: dago(45), authority: 'LDA', possession_milestone_billed: 'Yes', status: 'Received' }), mk('oc', { oc: 'OC12', project: '1101', tower: 'T-A', applied_on: '', received_on: '', authority: 'LDA', possession_milestone_billed: 'No', status: 'Applied' })]
   DB.oc[1].status = 'Applied'; DB.oc[1].applied_on = dfwd(400)
   DB.oc = DB.oc.slice(0, 1)
   DB.possession = []; DB.inspect = []
   let ps = 2000, pi = 800
-  for (const b of DB.booking.filter(x => x.unit.startsWith('AV-P1'))) {
+  for (const b of DB.booking.filter(x => x.unit.startsWith('PL-P1'))) {
     const dues = b.overdue + b.interest_due === 0 && !DB.demand.some(d => d.sales_order === b.sales_order && d.balance > 0)
     const snag = ri(0, 9); const closed = dues ? snag : ri(0, snag)
     DB.inspect.push(mk('inspect', { inspection: 'PPI' + (++pi), unit: b.unit, customer: b.customer, inspection_date: dago(ri(3, 30)), items_checked: 120, snags_found: snag, snags_closed: closed, clearance: snag === closed ? 'Cleared' : 'Pending', status: snag === closed ? 'Cleared' : 'Snags open' }))
@@ -244,21 +244,24 @@ function crm() {
 // ---------- leasing ----------
 function leasing() {
   DB.building = [mk('building', { building: 'GAL-MAIN', business_entity: 'BE1201', floors: 4, leasable_area_sq_ft: 0, profit_centre: 'PC1201', status: 'Active' }), mk('building', { building: 'ABT-T1', business_entity: 'BE1202', floors: 2, leasable_area_sq_ft: 0, profit_centre: 'PC1202', status: 'Active' })]
-  const BR = ['Maison Verre', 'Aurelio Café', 'Kalpa Jewels', 'Northline Denim', 'Saffron Table', 'Pixel Arcade', 'Luxe Timepieces', 'Urban Loom', 'Cinéma Grand (anchor)', 'Velvet Spa', 'Hearth & Home', 'Brew Lab', 'Atelier Rasa', 'Gadget Hub', 'Silk Route Sarees', 'Little Explorers', 'The Perfumery', 'Optique Royale', 'Green Bowl', 'Stride Footwear', 'Zest Juices', 'Book Nook', 'Fit Club', 'Royal Biryani House', 'Travel Desk ABT', 'Chai Point ABT', 'Medi Plus ABT', 'Snack Stop ABT', 'Mobile Care ABT', 'Cash Point ABT', 'Book Stall ABT', 'Ticket Lounge ABT']
+  const W1 = ['Atlas', 'Banyan', 'Cedar', 'Delta', 'Ember', 'Fable', 'Garnet', 'Harbor', 'Indigo', 'Juniper', 'Kestrel', 'Lumen', 'Marigold', 'Nimbus', 'Orchid', 'Pebble', 'Quartz', 'Raven', 'Saffron', 'Tamarind', 'Umber', 'Velvet', 'Willow', 'Xenia', 'Yarrow', 'Zephyr']
+  const W2 = ['Fashion', 'Café', 'Jewels', 'Denim', 'Kitchen', 'Arcade', 'Watches', 'Home', 'Cinemas', 'Spa', 'Books', 'Optics', 'Footwear', 'Juices', 'Mobile', 'Travel', 'Pharmacy', 'Snacks']
+  const BR = Array.from({ length: 65 }, (_, i) => `${W1[i % W1.length]} ${W2[(i * 7) % W2.length]}`)
   DB.rentobj = []; DB.tenant = []; DB.lease = []; DB.deposit = []; DB.possales = []; DB.rentinv = []; DB.notice = []
   let t = 300000, lc = 1201000, sd = 1300, ts = 55000, ri0 = 660000, nt = 40
-  for (let i = 0; i < 32; i++) {
-    const mall = i < 24; const bld = mall ? 'GAL-MAIN' : 'ABT-T1'
-    const usage = mall ? (i === 8 ? 'Anchor' : [1, 4, 11, 18, 20, 23].includes(i) ? 'F&B' : 'Retail') : i % 3 === 0 ? 'Kiosk' : 'Retail'
+  for (let i = 0; i < 65; i++) {
+    const mall = i < 30; const bld = mall ? 'GAL-MAIN' : 'ABT-T1'
+    const usage = mall ? (i === 8 ? 'Anchor' : [1, 4, 11, 18, 20, 23, 26].includes(i) ? 'F&B' : 'Retail') : i % 3 === 0 ? 'Kiosk' : 'Retail'
     const area = usage === 'Anchor' ? 28000 : usage === 'Kiosk' ? 180 : mall ? ri(9, 42) * 100 : ri(3, 8) * 100
-    const ro = mk('rentobj', { rental_unit: (mall ? 'GAL-' : 'ABT-') + ['G', 'F1', 'F2', 'F3'][i % 4] + '-' + String(i + 1).padStart(2, '0'), building: bld, floor: ['G', 'F1', 'F2', 'F3'][i % 4], area_sq_ft: area, usage, pooled_space: 'No', occupancy: i === 22 || i === 30 ? 'Vacant' : i === 21 ? 'Fit-out' : 'Occupied', status: 'Active' })
+    const ro = mk('rentobj', { rental_unit: (mall ? 'GAL-' : 'ABT-') + ['G', 'F1', 'F2', 'F3'][i % 4] + '-' + String(i + 1).padStart(2, '0'), building: bld, floor: ['G', 'F1', 'F2', 'F3'][i % 4], area_sq_ft: area, usage, pooled_space: 'No', occupancy: [22, 41, 57].includes(i) ? 'Vacant' : i === 21 ? 'Fit-out' : 'Occupied', status: 'Active' })
     DB.rentobj.push(ro)
     if (ro.occupancy === 'Vacant') continue
-    const tn = mk('tenant', { tenant: 'T' + (++t), brand_name: BR[i], legal_entity: BR[i].replace(/ \(anchor\)| ABT/, '') + ' Retail Pvt Ltd', pan: pan('C'), category: usage === 'F&B' ? 'F&B' : usage === 'Anchor' ? 'Entertainment' : i === 2 || i === 6 ? 'Luxury' : 'Fashion', billing_address: 'Lucknow', status: 'Active' })
+    const tn = mk('tenant', { tenant: 'T' + (++t), brand_name: BR[i], legal_entity: BR[i] + ' Retail (sample)', pan: pan('C'), category: usage === 'F&B' ? 'F&B' : usage === 'Anchor' ? 'Entertainment' : i === 2 || i === 6 ? 'Luxury' : 'Fashion', billing_address: '—', status: 'Active' })
     DB.tenant.push(tn)
     const model = usage === 'Anchor' ? 'Minimum guarantee' : usage === 'F&B' ? 'MG + PRS' : mall && i % 5 === 0 ? 'Pure revenue share' : 'Fixed rent'
     const mg = model === 'Pure revenue share' ? 0 : usage === 'Anchor' ? 85 : mall ? ri(140, 260) : ri(90, 160)
     const prs = model === 'Fixed rent' ? 0 : model === 'Pure revenue share' ? 14 : usage === 'Anchor' ? 10 : 8
+    // contracts migrated at the RE-FX cutover (go-live 05.12.2026)
     const start = dago(ri(200, 1500)); const end = iso(addD(new Date(start), 365 * (usage === 'Anchor' ? 15 : 9)))
     const yrs = Math.floor(days(start, TODAY_ISO) / 365); const esc = Math.pow(1.15, Math.floor(yrs / 3))
     const rent = Math.round(area * mg * esc)
@@ -288,13 +291,13 @@ function leasing() {
   DB.hotelfc = ['Jan-27', 'Feb-27', 'Mar-27'].map((m, i) => { const ob = [2640, 2310, 2890][i]; const adr = [12400, 11800, 13250][i]; return mk('hotelfc', { forecast: 'HF' + (101 + i), month: m, rooms_available: 3720, rooms_on_books: ob, adr, occupancy: +(ob / 3720 * 100).toFixed(1), revpar: Math.round(adr * ob / 3720), status: 'Uploaded' }) })
 }
 
-// ---------- facility (handed over Aurum Residency) ----------
+// ---------- facility (handed-over project 1103) ----------
 function facility() {
   DB.fmcust = []; DB.meter = []; DB.cam = []
   let fm = 50000, mr = 880000, fi = 72000
   for (let i = 0; i < 64; i++) {
     const area = pick([1450, 1850, 2350, 3200]); const name = person()
-    const c = mk('fmcust', { fm_customer: 'FM' + (++fm), name, unit: `AR-${pick(['A', 'B', 'C', 'D'])}-${ri(1, 14)}${String(ri(1, 4)).padStart(2, '0')}`, project: '1103', area_sq_ft: area, meter_no: 'EB' + ri(100000, 999999), ship_to_address: 'Aurum Residency, Lucknow', status: 'Active' })
+    const c = mk('fmcust', { fm_customer: 'FM' + (++fm), name, unit: `1103-${pick(['A', 'B', 'C', 'D'])}-${ri(1, 14)}${String(ri(1, 4)).padStart(2, '0')}`, project: '1103', area_sq_ft: area, meter_no: 'EB' + ri(100000, 999999), ship_to_address: 'Project 1103', status: 'Active' })
     DB.fmcust.push(c)
     const prevE = ri(12000, 40000); const eu = i === 9 ? 2980 : i === 17 ? -40 : ri(180, 820)
     const prevD = ri(800, 3000); const du = ri(5, 60)
@@ -310,9 +313,9 @@ function facility() {
 // ---------- projects, procurement, quality, infra ----------
 function projects() {
   DB.proj = [
-    mk('proj', { project: 'P-1101', description: 'The Crest — 3 towers, 24 floors', project_code: '1101', built_up_area_sq_ft: 1480000, saleable_area_sq_ft: 1132800, start: '2025-04-01', finish: '2029-03-31', rera_completion: '2029-06-30', status: 'Released' }),
-    mk('proj', { project: 'P-1102', description: 'Aurum Villas — phases 1 and 2', project_code: '1102', built_up_area_sq_ft: 0, saleable_area_sq_ft: 140400, start: '2025-01-15', finish: '2027-09-30', rera_completion: '2028-03-31', status: 'Released' }),
-    mk('proj', { project: 'P-1301', description: 'Ring Road Package-3 (HAM, 14.2 km)', project_code: '1301', built_up_area_sq_ft: 0, saleable_area_sq_ft: 0, start: '2025-10-01', finish: '2027-12-31', rera_completion: '', status: 'Released' }),
+    mk('proj', { project: 'P-1101', description: 'Residential towers 1101 — 3 towers, 24 floors', project_code: '1101', built_up_area_sq_ft: 1480000, saleable_area_sq_ft: 1132800, start: '2025-04-01', finish: '2029-03-31', rera_completion: '2029-06-30', status: 'Released' }),
+    mk('proj', { project: 'P-1102', description: 'Plotted villas 1102 — phases 1 and 2', project_code: '1102', built_up_area_sq_ft: 0, saleable_area_sq_ft: 140400, start: '2025-01-15', finish: '2027-09-30', rera_completion: '2028-03-31', status: 'Released' }),
+    mk('proj', { project: 'P-1301', description: 'Infra HAM road project 1301', project_code: '1301', built_up_area_sq_ft: 0, saleable_area_sq_ft: 0, start: '2025-10-01', finish: '2027-12-31', rera_completion: '', status: 'Released' }),
   ]
   const W = [['P-1101.A', 'P-1101', 'Tower A — structure and finishes', 682000000, 512000000, 441000000, 38000000], ['P-1101.B', 'P-1101', 'Tower B — structure and finishes', 845000000, 790000000, 412000000, 52000000], ['P-1101.C', 'P-1101', 'Tower C — structure and finishes', 902000000, 361000000, 158000000, 41000000],
     ['P-1101.INF', 'P-1101', 'Site infrastructure, STP, roads', 214000000, 138000000, 96000000, 12000000], ['P-1101.AMN', 'P-1101', 'Clubhouse and amenities', 168000000, 41000000, 12000000, 6000000],
@@ -325,8 +328,8 @@ function projects() {
   for (const t of ['A', 'B', 'C']) ST.forEach((s, i) => {
     const status = i < done[t] ? 'Completed' : i === done[t] ? 'In progress' : 'Not started'
     const pf = dfwd(-300 + i * 120 + (t === 'B' ? 90 : t === 'C' ? 200 : 0))
-    DB.activity.push(mk('activity', { activity: `ACT-${t}-${i + 1}0`, wbs: `P-1101.${t}`, description: `Tower ${t} — ${s}`, duration_days: 60, link: 'FS', planned_start: iso(addD(new Date(pf), -60)), planned_finish: pf, actual_finish: status === 'Completed' ? dago(STAGE_DATE['CR-' + t][i + 2] || 10) : '', progress: status === 'Completed' ? 100 : status === 'In progress' ? ri(35, 85) : 0, status: status === 'In progress' && pf < TODAY_ISO ? 'Delayed' : status }))
-    DB.milestone.push(mk('milestone', { milestone: `MS-${t}-${i + 3}`, wbs: `P-1101.${t}`, description: `Tower ${t} — ${s} (billing milestone ${i + 3})`, billing: 10, poc: [10, 25, 40, 55, 70, 80, 90][i], baseline_date: pf, forecast_date: status === 'Completed' ? '' : iso(addD(new Date(pf), t === 'B' && i === 3 ? 40 : 0)), actual_date: status === 'Completed' ? dago(STAGE_DATE['CR-' + t][i + 2] || 10) : '', status: status === 'Completed' ? 'Achieved' : pf < TODAY_ISO ? 'Delayed' : 'Open' }))
+    DB.activity.push(mk('activity', { activity: `ACT-${t}-${i + 1}0`, wbs: `P-1101.${t}`, description: `Tower ${t} — ${s}`, duration_days: 60, link: 'FS', planned_start: iso(addD(new Date(pf), -60)), planned_finish: pf, actual_finish: status === 'Completed' ? dago(STAGE_DATE['T-' + t][i + 2] || 10) : '', progress: status === 'Completed' ? 100 : status === 'In progress' ? ri(35, 85) : 0, status: status === 'In progress' && pf < TODAY_ISO ? 'Delayed' : status }))
+    DB.milestone.push(mk('milestone', { milestone: `MS-${t}-${i + 3}`, wbs: `P-1101.${t}`, description: `Tower ${t} — ${s} (billing milestone ${i + 3})`, billing: 10, poc: [10, 25, 40, 55, 70, 80, 90][i], baseline_date: pf, forecast_date: status === 'Completed' ? '' : iso(addD(new Date(pf), t === 'B' && i === 3 ? 40 : 0)), actual_date: status === 'Completed' ? dago(STAGE_DATE['T-' + t][i + 2] || 10) : '', status: status === 'Completed' ? 'Achieved' : pf < TODAY_ISO ? 'Delayed' : 'Open' }))
   })
   // Tower B 15th slab cast yesterday but QC checklist pending → mass invoice must wait
   DB.costplan = []; let cp = 100
@@ -345,7 +348,7 @@ function procurement() {
     ['TIL-ITAL', 'Italian marble (Statuario)', 'Construction material', 'A (general)', 'sq.m', 9800], ['ELE-CBL4', 'FR copper cable 4 sq.mm', 'Construction material', 'B (department)', 'rm', 82], ['PLB-CPVC', 'CPVC pipe 25 mm', 'Construction material', 'B (department)', 'rm', 210], ['HVAC-VRF', 'VRF outdoor unit 16 HP', 'Construction material', 'B (department)', 'nos', 612000], ['LFT-MRL', 'MRL passenger lift 13 pax', 'Construction material', 'B (department)', 'nos', 3450000],
     ['FIR-SPR', 'Sprinkler heads', 'Construction material', 'B (department)', 'nos', 340], ['SRV-CIVIL', 'Civil works (labour + material)', 'Service', 'A (general)', 'sq.m', 0], ['SRV-SHUT', 'Shuttering and formwork', 'Service', 'A (general)', 'sq.m', 0], ['BIT-VG30', 'Bitumen VG-30', 'Construction material', 'A (general)', 'MT', 48200], ['AGG-20', 'Aggregate 20 mm', 'Construction material', 'A (general)', 'cu.m', 1450]]
   DB.mat = M.map(([m, d, t, c, u, p]) => mk('mat', { material: m, description: d, type: t, category: c, uom: u, project: m.startsWith('BIT') || m.startsWith('AGG') ? '1301' : '1101', profit_centre: m.startsWith('BIT') || m.startsWith('AGG') ? 'PC1301' : 'PC1101', std_price: p, status: 'Active' }))
-  const V = [['UltraTech Lucknow Depot', 'Material supplier', 'Small'], ['Shree Steel Traders', 'Material supplier', '—'], ['Awadh RMC', 'Material supplier', 'Micro'], ['Nirmaan Infra Contractors', 'Civil contractor', '—'], ['Kalyan MEP Services', 'MEP contractor', 'Small'], ['Sigma Lifts India', 'Material supplier', '—'], ['Marmo Imports', 'Material supplier', '—'], ['Desai Structural Consultants', 'Consultant', 'Micro'], ['Gomti Formwork', 'Civil contractor', 'Micro'], ['Highway Builders JV', 'Civil contractor', '—'], ['Ram Prakash (land seller)', 'Land seller', '—'], ['Shanti Devi & others (land sellers)', 'Land seller', '—'], ['Bharat Bitumen', 'Material supplier', 'Medium'], ['Lucknow Aggregates', 'Material supplier', 'Micro'], ['CoolAir HVAC', 'MEP contractor', 'Small'], ['SafeFire Systems', 'MEP contractor', 'Micro']]
+  const V = [['Cement supplier (depot)', 'Material supplier', 'Small'], ['TMT steel supplier', 'Material supplier', '—'], ['RMC supplier', 'Material supplier', 'Micro'], ['Civil contractor A', 'Civil contractor', '—'], ['MEP contractor A', 'MEP contractor', 'Small'], ['Lift supplier', 'Material supplier', '—'], ['Marble importer', 'Material supplier', '—'], ['Structural consultant', 'Consultant', 'Micro'], ['Formwork contractor', 'Civil contractor', 'Micro'], ['Highway contractor JV', 'Civil contractor', '—'], ['Land seller A', 'Land seller', '—'], ['Land sellers B (joint)', 'Land seller', '—'], ['Bitumen supplier', 'Material supplier', 'Medium'], ['Aggregate supplier', 'Material supplier', 'Micro'], ['HVAC contractor', 'MEP contractor', 'Small'], ['Fire-fighting contractor', 'MEP contractor', 'Micro']]
   DB.vend = V.map(([n, t, ms], i) => { const p = pan(t === 'Land seller' ? 'P' : 'C'); return mk('vend', { vendor: 'V' + (200001 + i), name: n, type: t, pan: p, gstin: t === 'Land seller' ? '' : '09' + p + '1Z' + ri(1, 9), msme_class: ms, udyam_no: ms !== '—' ? 'UDYAM-UP-50-' + ri(1000000, 9999999) : '', bank_verified: i === 4 ? 'No' : 'Yes', tds_section: t === 'Consultant' ? '194J' : t.includes('contractor') ? '194C' : t === 'Land seller' ? '194IA' : '194Q', purchases_ytd: t === 'Material supplier' ? ri(8, 140) * 1000000 : ri(1, 30) * 1000000, status: i === 8 ? 'Blocked' : 'Active' }) })
   DB.vend[14].udyam_no = '' // MSME without Udyam → edge
   DB.pr = []; DB.po = []; DB.gate = []; DB.grn = []; DB.lot = []; DB.apinv = []
@@ -406,8 +409,8 @@ function procurement() {
   EDGE.pendingSlab = 'ACT-B-40'
 }
 function land() {
-  const L = [['Bhakhamau', '412, 413/1, 415', 18.5, 3, 'V200011', 248000000, 60000000, 'Approved', 'Matched', 'Stock in trade', 'Yes', 'Deed registered'], ['Malhaur', '88, 89', 9.2, 2, 'V200012', 121000000, 0, 'Approved', 'Mismatch', 'Stock in trade', 'No', 'Owner check'], ['Chinhat', '1021/2', 4.1, 1, 'V200011', 52000000, 0, 'Pending', 'Pending', 'Capitalised', 'No', 'Legal review'],
-    ['Juggaur', '301–306', 26.0, 6, 'V200012', 342000000, 0, 'Sent back', 'Pending', 'Stock in trade', 'No', 'Draft'], ['Ujariyaon', '55/3', 6.6, 2, 'V200011', 84000000, 20000000, 'Approved', 'Matched', 'Stock in trade', 'No', 'Advance paid'], ['Sultanpur Rd km 6', '210, 211', 12.4, 4, 'V200012', 166000000, 0, 'Approved', 'Matched', 'Stock in trade', 'No', 'Legal approved']]
+  const L = [['Village 1', '412, 413/1, 415', 18.5, 3, 'V200011', 248000000, 60000000, 'Approved', 'Matched', 'Stock in trade', 'Yes', 'Deed registered'], ['Village 2', '88, 89', 9.2, 2, 'V200012', 121000000, 0, 'Approved', 'Mismatch', 'Stock in trade', 'No', 'Owner check'], ['Village 3', '1021/2', 4.1, 1, 'V200011', 52000000, 0, 'Pending', 'Pending', 'Capitalised', 'No', 'Legal review'],
+    ['Village 4', '301–306', 26.0, 6, 'V200012', 342000000, 0, 'Sent back', 'Pending', 'Stock in trade', 'No', 'Draft'], ['Village 5', '55/3', 6.6, 2, 'V200011', 84000000, 20000000, 'Approved', 'Matched', 'Stock in trade', 'No', 'Advance paid'], ['Village 6', '210, 211', 12.4, 4, 'V200012', 166000000, 0, 'Approved', 'Matched', 'Stock in trade', 'No', 'Legal approved']]
   DB.land = L.map(([v, k, a, o, s, d, adv, lg, oc, tr, du, st], i) => mk('land', { land_id: 'LND' + (101 + i), village: v, khasra_nos: k, area_bigha: a, owners: o, khatauni_fasli_year: '1434', chain_of_deeds: ri(1, 4), seller_vendor: s, deal_value: d, advance_paid: adv, legal_status: lg, owner_check: oc, treatment: tr, deed_uploaded: du, status: st }))
   DB.landowner = []; let lo = 1000
   for (const l of DB.land) { const shares = l.owners === 1 ? [100] : l.owners === 2 ? [50, 50] : l.owners === 3 ? [40, 30, 30] : l.owners === 4 ? [25, 25, 25, 25] : [20, 20, 15, 15, 15, 15]
@@ -428,8 +431,8 @@ function finance() {
     const rev = poc >= 25 ? Math.round(sold * poc / 100) : 0; const earlier = Math.round(rev * .86)
     DB.revrec.push(mk('revrec', { project: '1101', tower: t.tower, method: 'POC (Ind AS 115 — over time)', estimated_cost: est, cost_incurred: inc, poc, sold_value: sold, revenue_to_date: rev, revenue_booked_earlier: earlier, revenue_this_period: rev - earlier, status: 'Simulated' }))
   }
-  const v = DB.booking.filter(b => b.unit.startsWith('AV-P1') && b.status === 'Possession').reduce((a, b) => a + b.agreement_value, 0)
-  DB.revrec.push(mk('revrec', { project: '1102', tower: 'AV-P1', method: 'On possession', estimated_cost: 312000000, cost_incurred: 286000000, poc: 91.7, sold_value: v, revenue_to_date: v, revenue_booked_earlier: Math.round(v * .7), revenue_this_period: v - Math.round(v * .7), status: 'Simulated' }))
+  const v = DB.booking.filter(b => b.unit.startsWith('PL-P1') && b.status === 'Possession').reduce((a, b) => a + b.agreement_value, 0)
+  DB.revrec.push(mk('revrec', { project: '1102', tower: 'PL-P1', method: 'On possession', estimated_cost: 312000000, cost_incurred: 286000000, poc: 91.7, sold_value: v, revenue_to_date: v, revenue_booked_earlier: Math.round(v * .7), revenue_this_period: v - Math.round(v * .7), status: 'Simulated' }))
   const rev = DB.revrec.reduce((a, r) => a + r.revenue_this_period, 0)
   const rent = DB.rentinv.reduce((a, r) => a + r.rent + r.turnover_rent, 0); const cam = DB.cam.reduce((a, c) => a + c.cam, 0); const intr = DB.interest.filter(i => i.status === 'Billed').reduce((a, i) => a + i.interest, 0)
   const cost = Math.round(rev * .68)

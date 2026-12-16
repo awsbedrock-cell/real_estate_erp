@@ -32,5 +32,7 @@ export const possalesRows: TenantSales[] = [
   {"report":"TS55008","lease":"LC1201016","month":"Nov-26","grossSales":7000000,"source":"POS API","varianceVsLastYear":9.1,"status":"Validated","createdBy":"N. Agarwal","createdOn":"2026-07-27","changedOn":"2026-11-17"},
   {"report":"TS55009","lease":"LC1201019","month":"Nov-26","grossSales":0,"source":"Tenant upload","varianceVsLastYear":0,"status":"Disputed","createdBy":"P. Iyer","createdOn":"2026-07-29","changedOn":"2026-12-05"},
   {"report":"TS55010","lease":"LC1201021","month":"Nov-26","grossSales":5200000,"source":"Tenant upload","varianceVsLastYear":-6.4,"status":"Validated","createdBy":"P. Iyer","createdOn":"2026-07-30","changedOn":"2026-12-05"},
-  {"report":"TS55011","lease":"LC1201023","month":"Nov-26","grossSales":4800000,"source":"POS API","varianceVsLastYear":14.1,"status":"Validated","createdBy":"R. Malhotra","createdOn":"2026-11-08","changedOn":"2026-12-06"}
+  {"report":"TS55011","lease":"LC1201023","month":"Nov-26","grossSales":4800000,"source":"POS API","varianceVsLastYear":14.1,"status":"Validated","createdBy":"R. Malhotra","createdOn":"2026-11-08","changedOn":"2026-12-06"},
+  {"report":"TS55012","lease":"LC1201025","month":"Nov-26","grossSales":3200000,"source":"POS API","varianceVsLastYear":18.8,"status":"Validated","createdBy":"N. Agarwal","createdOn":"2026-12-04","changedOn":"2026-11-17"},
+  {"report":"TS55013","lease":"LC1201026","month":"Nov-26","grossSales":2900000,"source":"Tenant upload","varianceVsLastYear":16.6,"status":"Validated","createdBy":"N. Agarwal","createdOn":"2026-09-15","changedOn":"2026-12-10"}
 ]

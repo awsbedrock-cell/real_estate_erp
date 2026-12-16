@@ -44,7 +44,7 @@ export function Print() {
             <div className="mb-3 flex justify-between"><div><b>{T.to}</b><br />{c.name}{c.coApplicant ? ` & ${c.coApplicant}` : ''}<br />{c.mobile}</div><div className="text-right">{T.date}: {dd(d.invoiceDate)}<br />{S.docType.invoice}: <b>{d.invoice}</b><br />{T.so}: {b.salesOrder} · {T.unit}: {b.unit}</div></div>
             <p>{fill(T.dear, { name: c.name })}</p><p className="my-2">{fill(T.demandBody, { m: d.milestone, p: pj.projectName, due: dd(d.dueDate) })}</p>
             {row(T.milestone, d.milestone)}{row(T.taxable, money(d.taxable))}{row(`${T.gst} ${b.gstRate}%`, money(d.gst))}{row(T.total, money(d.total), true)}
-            <p className="mt-3 text-xs">{fill(T.pay, { van: 'AURUM' + b.salesOrder.slice(2) })}</p><p className="text-xs text-subtle">{T.interestNote}</p></>}
+            <p className="mt-3 text-xs">{fill(T.pay, { van: 'SHAL' + b.salesOrder.slice(2) })}</p><p className="text-xs text-subtle">{T.interestNote}</p></>}
           {tab === 'receipt' && <><Letterhead title={T.receiptTitle} />
             <div className="mb-3 flex justify-between"><div>{S.docType.receipt}: <b>{r.receipt}</b></div><div>{T.date}: {dd(r.receiptDate)}</div></div>
             <p>{fill(T.receivedFrom, { name: rc.name, amt: money(r.amount), mode: r.mode, utr: r.utrChequeNo, so: `${rb.salesOrder} (${rb.unit})` })}</p>

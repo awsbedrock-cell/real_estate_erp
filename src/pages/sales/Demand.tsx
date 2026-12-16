@@ -21,9 +21,9 @@ export function Demand() {
   useStore()
   const T = S.dem
   const towers = towerRows.filter(t => inProject(t.project))
-  const [tw, setTw] = useState(towers.find(t => t.tower === 'CR-B')?.tower ?? towers[0]?.tower ?? '')
+  const [tw, setTw] = useState(towers.find(t => t.tower === 'T-B')?.tower ?? towers[0]?.tower ?? '')
   const bks = bookingRows.filter(b => b.unit.startsWith(tw + '-') && ACTIVE_BOOKING.has(b.status) && b.status !== ST.CancellationRequested)
-  const plan = planOf(bks[0]?.paymentPlan ?? (tw.startsWith('AV') ? 'TLP-AV' : 'CLP-CR'))
+  const plan = planOf(bks[0]?.paymentPlan ?? (tw.startsWith('PL') ? 'TLP-AV' : 'CLP-CR'))
   const nextSeq = (so: string) => { const d = demandsOf(so); return (d.length ? Math.max(...d.map(x => x.seq)) : 0) + 1 }
   const seqs = [...new Set(bks.map(b => nextSeq(b.salesOrder)))].sort((a, b) => a - b)
   const [seq, setSeq] = useState(0)

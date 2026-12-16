@@ -52,7 +52,7 @@ export function Dashboard() {
   const listing = [
     ...towerRows.filter(tw => inProject(tw.project)).map(tw => {
       const us = unitRows.filter(u => u.tower === tw.tower && u.status !== ST.Blocked); const av = us.filter(u => u.status === ST.Available)
-      const ls = leadRows.filter(l => l.projectInterest === tw.project && (tw.project === PROJECT.P1102 ? l.configuration.startsWith('Villa') : l.configuration === tw.configuration || (tw.tower === 'CR-C' && l.configuration === ST.Penthouse)))
+      const ls = leadRows.filter(l => l.projectInterest === tw.project && (tw.project === PROJECT.P1102 ? l.configuration.startsWith('Villa') : l.configuration === tw.configuration || (tw.tower === 'T-C' && l.configuration === ST.Penthouse)))
       const pj = projectRows.find(p => p.projectCode === tw.project)
       return { key: tw.tower, name: `${pj?.projectName.split(' — ')[0] ?? ''} · ${tw.tower}`, loc: pj?.projectName.split(' — ')[1] ?? pj?.city ?? '', type: tw.configuration, units: av.length, of: us.length, cost: av.length ? Math.min(...av.map(u => costSheet(u).total)) : 0, leads: ls, kind: kindOf(tw.project) }
     }),

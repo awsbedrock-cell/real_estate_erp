@@ -39,7 +39,7 @@ export function Quality() {
     if (!ok) { c.status = ST.Rejected; c.qcHeadDecision = ST.Rejected; c.revision += 1; audit(T.reject, c.checklist); commit(); toast(fill(T.rejected, { c: c.checklist, r: c.revision }), 'warn'); setOpen(null); return }
     c.status = ST.Approved; c.qcHeadDecision = ST.Approved
     const a = activityRows.find(x => x.activity === c.activity); let ms = ''
-    if (a) { a.status = ST.Completed; a.progress = 100; a.actualFinish = today(); const [, t, n] = a.activity.split('-'); const i = Number(n) / 10 - 1; const m = milestoneRows.find(x => x.milestone === `MS-${t}-${i + 3}`); if (m) { m.status = ST.Achieved; m.actualDate = today(); ms = m.milestone } const tw = towerRows.find(x => x.tower === `CR-${t}`); if (tw) { tw.constructionStage = STAGE_NAMES[i] ?? tw.constructionStage; tw.lastSlabCastOn = today() } }
+    if (a) { a.status = ST.Completed; a.progress = 100; a.actualFinish = today(); const [, t, n] = a.activity.split('-'); const i = Number(n) / 10 - 1; const m = milestoneRows.find(x => x.milestone === `MS-${t}-${i + 3}`); if (m) { m.status = ST.Achieved; m.actualDate = today(); ms = m.milestone } const tw = towerRows.find(x => x.tower === `T-${t}`); if (tw) { tw.constructionStage = STAGE_NAMES[i] ?? tw.constructionStage; tw.lastSlabCastOn = today() } }
     const rf = rfiRows.find(x => x.rfi === c.rfi); if (rf) rf.status = ST.Approved
     addDoc(S.docType.checklist, c.checklist, c.activity, ST.Approved, 'QM'); commit(); toast(fill(T.approved, { c: c.checklist, m: ms })); setOpen(null)
   }

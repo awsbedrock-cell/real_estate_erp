@@ -31,10 +31,10 @@ export function Possession() {
   const closeSnags = (p: Pos) => { const i = inspectRows.find(x => x.unit === p.unit); if (i) { i.snagsClosed = i.snagsFound; i.clearance = ST.Cleared; i.status = ST.Cleared } p.inspection = ST.Cleared; if (p.status === ST.Offered && p.duesCleared === ST.Yes) p.status = ST.Ready; audit(T.clearSnags, p.unit); commit(); toast(fill(T.snagsClosed, { unit: p.unit })) }
   const clearDues = (p: Pos) => { const b = bookingOf(p); if (b && b.billed > b.received) postReceipt(b, b.billed - b.received + b.interestDue, ST.RTGS); p.duesCleared = ST.Yes; if (p.status === ST.Offered && p.inspection === ST.Cleared) p.status = ST.Ready; commit(); toast(fill(T.duesDone, { unit: p.unit })) }
   const registry = (p: Pos) => { p.registry = ST.Done; audit(T.registryDone, p.unit); commit(); toast(fill(T.registered, { unit: p.unit })) }
-  const offerCrest = () => { const r = runGuards('possession', 'offer', { unit: unitRows.find(u => u.tower === 'CR-A')?.unit ?? '' }); setRes(r); commit(); if (r.some(x => x.ok === false)) toast(T.ocMissing, 'bad') }
+  const offerTowerA = () => { const r = runGuards('possession', 'offer', { unit: unitRows.find(u => u.tower === 'T-A')?.unit ?? '' }); setRes(r); commit(); if (r.some(x => x.ok === false)) toast(T.ocMissing, 'bad') }
   return (
     <>
-      <WorkbenchHeader wb="possession" actions={<Button onClick={offerCrest}>{T.offerCrest}</Button>} />
+      <WorkbenchHeader wb="possession" actions={<Button onClick={offerTowerA}>{T.offerTowerA}</Button>} />
       <Grid cols={4}>
         <StatCard label={T.kpiOffered} value={rows.length} /><StatCard label={T.kpiHanded} value={rows.filter(p => p.status === ST.HandedOver).length} tone="up" />
         <StatCard label={T.kpiReady} value={rows.filter(p => p.status === ST.Ready).length} /><StatCard label={T.kpiOverdue} value={rows.filter(p => p.status === ST.Overdue).length} tone="dn" />

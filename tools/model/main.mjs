@@ -25,7 +25,7 @@ for (const d of DB.dunning.filter(d => d.level === 'L4').slice(0, 3)) A('SD', 'D
 const big = DB.interest.filter(i => i.status === 'Calculated').sort((a, b) => b.interest - a.interest)
 if (big[0]) { big[0].status = 'Waiver pending'; big[0].waiver_requested = big[0].interest; big[0].waiver_approver = big[0].interest > 100000 ? 'CFO' : 'Sales Head'; A('SD', 'Interest waiver', big[0].sales_order, `Waive ${big[0].days_late} days interest (construction delay goodwill)`, big[0].interest, big[0].waiver_approver, 3, 'R-SD-11') }
 for (const b of DB.budsup.filter(b => b.status === 'Requested')) A('PS', 'Supplementary budget', b.wbs, b.reason + ' – steel and RMC', b.amount, 'CFO', 4, 'R-PS-02')
-A('SD', 'Discount on unit price', 'CR-C-2203', 'Penthouse – 4.5% on basic for an NRI buyer (above Sales Head limit)', 4100000, 'MD', 1, 'R-SD-03')
+A('SD', 'Discount on unit price', 'T-C-2203', 'Penthouse – 4.5% on basic for an NRI buyer (above Sales Head limit)', 4100000, 'MD', 1, 'R-SD-03')
 A('FI', 'Land advance', 'LND102', 'Malhaur – ₹1.5 Cr advance (owner bank name mismatch)', 15000000, 'CFO', 2, 'R-FI-11')
 A('CLM', 'Lease rent-free period', 'GAL-F1-22', 'Fit-out rent-free 90 days for new F&B tenant', 1240000, 'Leasing Head', 2, 'R-CL-06')
 

@@ -22,11 +22,11 @@ export const photos = {
 } satisfies Record<string, Photo>
 /** Listing thumbnails by tower / phase key (falls back by property kind). */
 export const listingPhotos: Record<string, Photo> = {
-  'CR-A': { src: apartments, alt: 'Residential apartment tower' },
-  'CR-B': { src: glassTowers, alt: 'Glass residential towers' },
-  'CR-C': { src: nycTowers, alt: 'Towers at sunset' },
-  'AV-P1': { src: villaPool, alt: 'Modern villa with pool' },
-  'AV-P2': { src: modernHouse, alt: 'Modern house at dusk' },
+  'T-A': { src: apartments, alt: 'Residential apartment tower' },
+  'T-B': { src: glassTowers, alt: 'Glass residential towers' },
+  'T-C': { src: nycTowers, alt: 'Towers at sunset' },
+  'PL-P1': { src: villaPool, alt: 'Modern villa with pool' },
+  'PL-P2': { src: modernHouse, alt: 'Modern house at dusk' },
   GAL: { src: retail, alt: 'Retail street with storefronts' },
 }
 /** Large photos for the home page module cards, in module order. */

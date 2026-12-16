@@ -17,12 +17,12 @@ export const landingText = {
     complianceTitle: 'Compliance is a rule, not a reminder',
     compliance: [['RERA s.13', 'No more than 10% collected before the agreement for sale.'], ['70% escrow', 'Every receipt split to the project escrow the same day.'], ['TDS 194IA', 'Buyer TDS recorded on each receipt and matched with 26AS.'], ['Maker ≠ checker', 'Whoever raises a payment, waiver or discount cannot approve it.']],
     closing: 'Walk the full cycle on sample data — sign in and start at the dashboard.',
-    footer: '© {year} {co}. Prototype on sample data.',
+    footer: '© {year} {co}. Prototype on sample data — built from the consolidated real estate BPML.',
   },
   login: {
     welcome: 'Welcome back', sub: 'Sign in to open your portfolio dashboard.', google: 'Continue with Google', demoNote: 'Demo mode: signs you in as a sample user. Set VITE_GOOGLE_CLIENT_ID to use real Google sign-in.',
-    or: 'or', name: 'Name', email: 'Work e-mail', demoBtn: 'Continue as this user', back: 'Back to home', terms: 'By continuing you agree to use sample data only.', quote: 'The Crest · Tower A reached its 15th slab this month.', signedIn: 'Signed in as {name}',
-    demoName: 'Demo User', demoEmail: 'demo@aurum-estates.example',
+    or: 'or', name: 'Name', email: 'Work e-mail', demoBtn: 'Continue as this user', back: 'Back to home', terms: 'By continuing you agree to use sample data only.', quote: 'Project 1101 · Tower A reached its 15th slab this month.', signedIn: 'Signed in as {name}',
+    demoName: 'Demo User', demoEmail: 'demo@shalimar.example',
   },
   signOut: 'Sign out',
 }

@@ -8,7 +8,7 @@ export const homeText = {
   overview: {
     kicker: 'Portfolio · {date}', sub: 'Residences, villas, retail and infrastructure – live from sample data. Signed in as {role}.', runScenario: 'Walk the real estate cycle', book: 'Open booking desk',
     sales: 'Sales booked', salesHint: '{n} active bookings', coll: 'Collection efficiency', overdueHint: '{amt} overdue', inventory: 'Inventory sold', invHint: '{s} of {n} units', escrow: 'RERA escrow', escrowHint: '70% of collections moved',
-    attention: 'Needs attention today', open: '{n} open', showAll: 'Show all {n}', less: 'Show fewer', trend: 'Collections by month (₹ Cr)', portfolio: 'Sales by tower and project progress', mall: 'Aurum Galleria – occupancy', infra: 'Ring Road Package-3 – work done',
+    attention: 'Needs attention today', open: '{n} open', showAll: 'Show all {n}', less: 'Show fewer', trend: 'Collections by month (₹ Cr)', portfolio: 'Sales by tower and project progress', mall: 'Mall 1201 – occupancy', infra: 'Infra HAM project 1301 – work done',
     leadSla: 'Leads called in 15 min', interest: 'Delay interest billed', tds: 'TDS 194IA matched', msme: 'MSME paid in 45 days',
     aRera: '{so} ({unit}): agreement not executed – no demand beyond 10% (RERA)', aCancel: '{so}: cancellation requested – {amt} overdue, approve refund', aL4: '{n} bookings at dunning L4 – {amt} overdue', aQc: '{act}: slab cast, checklist {c} waiting for QC head – demand on hold',
     aHold: 'Expired holds still blocking inventory: {list}', aPos: '{lc}: tenant sales missing – MG only will be billed', aMeter: '{n} suspect meter readings – facility invoices on billing block', aMsme: 'MSME bill {inv} ({v}): {d} days to the 45-day limit', aMsmePast: 'MSME bill {inv} ({v}): {d} days past the 45-day limit',
