@@ -15,7 +15,7 @@ import { govText } from '../../strings/pages/gov'
 import { DEMO, ST } from '../../data/codes'
 import { plantRows as projectRows } from '../../data/plant'
 import { approvalRows } from '../../data/approval'
-import { Skyline } from '../art/Skyline'
+import { photoCredit, photos } from '../art/media'
 
 function pageTitle(path: string) {
   if (path === '/') return { t: S.wb.home.title, s: S.nav.homeCrumb }
@@ -66,7 +66,8 @@ export function Shell() {
   const pending = approvalRows.filter(a => a.st === ST.Pending).length
   return (
     <div className="min-h-screen p-1.5 sm:p-4 lg:p-7">
-      <Skyline />
+      <img src={photos.skyline.src} alt="" className="pointer-events-none fixed inset-0 -z-20 h-full w-full object-cover" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-scrim/10 via-transparent to-scrim/30" />
       <div className="mx-auto grid max-w-[1560px] gap-4 rounded-[22px] border border-white/40 bg-panel/95 p-2.5 shadow-pop backdrop-blur-md sm:p-3.5 lg:grid-cols-[244px_minmax(0,1fr)] lg:p-5">
       <Sidebar open={menu} onClose={() => setMenu(false)} onClient={() => { setName(session.company); setClient(true) }} />
       <main className="min-w-0">
@@ -90,6 +91,7 @@ export function Shell() {
         <Outlet />
       </main>
       </div>
+      <p className="mx-auto mt-2 max-w-[1560px] px-2 text-right text-[10.5px] text-white/80">{photoCredit}</p>
       <Modal open={search} onClose={() => setSearch(false)} title={S.search.screens}><SearchBox onDone={() => setSearch(false)} /></Modal>
       <Modal open={client} onClose={() => setClient(false)} title={S.client.title} actions={<><Button onClick={() => setClient(false)}>{S.client.cancel}</Button><Button variant="primary" onClick={() => { setCompany(name.trim() || session.company); setClient(false) }}>{S.client.save}</Button></>}>
         <p className="mb-2 text-subtle">{S.client.hint}</p><Input value={name} onChange={e => setName(e.target.value)} />

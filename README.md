@@ -106,3 +106,7 @@ src/
   pages/             workbenches (sales, build, fin, home, gov)
 tools/               model + codegen (the data source)
 ```
+
+## Photography
+
+All photos are from Unsplash (free under the Unsplash License) and are bundled in `src/assets/photos/`; the credit line sits under the app panel. Replace them with your own project photos by keeping the same file names.

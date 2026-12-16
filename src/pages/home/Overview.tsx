@@ -24,6 +24,7 @@ import { boqRows } from '../../data/boq'
 import { months } from '../../data/demo'
 import { Badge, Card, LineChart, LinkButton, Progress, StatCard } from '../../components/ui'
 import { ST } from '../../data/codes'
+import { photos } from '../../components/art/media'
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const monthKey = (m: string) => `20${m.slice(4)}-${String(MON.indexOf(m.slice(0, 3)) + 1).padStart(2, '0')}`
@@ -52,8 +53,10 @@ export function Overview() {
   const infra = sum(boqRows, b => b.executedQty * b.rate) / Math.max(1, infraconRows[0]?.contractValue ?? 1) * 100
   return (
     <>
-      <section className="mb-3 overflow-hidden rounded-card bg-dark px-5 py-5 text-white shadow-card sm:px-7 sm:py-6">
-        <div className="flex flex-wrap items-end gap-4">
+      <section className="relative mb-3 overflow-hidden rounded-card bg-dark px-5 py-5 text-white shadow-card sm:px-7 sm:py-6">
+        <img src={photos.aerial.src} alt={photos.aerial.alt} className="absolute inset-0 h-full w-full object-cover" />
+        <span className="absolute inset-0 bg-gradient-to-r from-dark via-dark/80 to-dark/30" />
+        <div className="relative flex flex-wrap items-end gap-4">
           <div className="min-w-0 flex-1">
             <div className="text-[11px] uppercase tracking-[0.22em] text-sage">{fill(T.kicker, { date: today() })}</div>
             <h1 className="mt-1 text-[34px] font-light text-white sm:text-[40px]">{session.company}</h1>
@@ -61,9 +64,9 @@ export function Overview() {
           </div>
           <div className="flex flex-wrap gap-2"><LinkButton to="/w/walker" variant="primary">{T.runScenario}</LinkButton><LinkButton to="/w/booking">{T.book}</LinkButton></div>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-ctl bg-white/10 lg:grid-cols-4">
+        <div className="relative mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-ctl bg-white/10 backdrop-blur-sm lg:grid-cols-4">
           {[[T.sales, lakh(k.salesValue), fill(T.salesHint, { n: activeBookings().length })], [T.coll, `${num(Math.round(k.collEff))}%`, fill(T.overdueHint, { amt: lakh(k.overdue) })], [T.inventory, `${num(Math.round(k.sold))}%`, fill(T.invHint, { s: k.soldN, n: k.unitsN })], [T.escrow, `${num(Math.round(k.escrow))}%`, T.escrowHint]].map(([l, v, h]) => (
-            <div key={l} className="bg-dark px-4 py-3"><div className="text-[10.5px] uppercase tracking-[0.16em] text-white/55">{l}</div><div className="font-display text-[30px] font-light leading-tight text-white">{v}</div><div className="text-[11.5px] text-white/55">{h}</div></div>))}
+            <div key={l} className="bg-dark/70 px-4 py-3"><div className="text-[10.5px] uppercase tracking-[0.16em] text-white/55">{l}</div><div className="font-display text-[30px] font-light leading-tight text-white">{v}</div><div className="text-[11.5px] text-white/55">{h}</div></div>))}
         </div>
       </section>
       <div className="grid gap-3 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">

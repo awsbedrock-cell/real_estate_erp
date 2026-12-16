@@ -11,6 +11,7 @@ import { addDays, dd, fill, lakh, money, num, sum, today } from '../../lib/forma
 import { Badge, Button, Card, Field, Grid, Input, ReadOnly, RuleBox, StatCard, Tabs } from '../../components/ui'
 import { WorkbenchHeader } from '../../components/governance/WorkbenchHeader'
 import { ST } from '../../data/codes'
+import { listingPhotos } from '../../components/art/media'
 import type { CheckResult } from '../../lib/rules'
 
 const CELL: Record<string, string> = {
@@ -68,6 +69,7 @@ export function Inventory() {
           </div>
         </Card>
         <Card title={sel ? fill(T.unit, { unit: sel.unit }) : T.price} right={sel && <Badge value={sel.status} />}>
+          {listingPhotos[sel?.tower ?? tw] && <img src={listingPhotos[sel?.tower ?? tw].src} alt={listingPhotos[sel?.tower ?? tw].alt} className="mb-3 h-36 w-full rounded-ctl object-cover" />}
           {!sel || !cs ? <p className="text-subtle">{T.pick}</p> : <>
             <div className="grid grid-cols-2 gap-x-4">
               <Field label={T.type}><ReadOnly>{sel.type}</ReadOnly></Field><Field label={T.facing}><ReadOnly>{sel.facing}</ReadOnly></Field>

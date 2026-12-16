@@ -16,8 +16,7 @@ import { plantRows as projectRows } from '../data/plant'
 import { rentobjRows } from '../data/rentobj'
 import { months } from '../data/demo'
 import { AreaChart, HalfDonut, Icon, Input } from '../components/ui'
-import { DecoTower } from '../components/art/DecoTower'
-import { Thumb } from '../components/art/Thumb'
+import { listingPhotos, photos } from '../components/art/media'
 import { PROJECT, ST } from '../data/codes'
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -91,7 +90,7 @@ export function Dashboard() {
             <thead><tr className="text-left text-[12px] text-subtle">{[T.property, T.type, T.units, T.cost, T.leads, T.viewsCol, T.status].map(h => <th key={h} className="pb-2 font-normal">{h}</th>)}</tr></thead>
             <tbody>{listing.map(x => (
               <tr key={x.key} className="border-t border-line/70">
-                <td className="py-2"><Link to={x.kind === 'mall' ? '/w/leasing' : '/w/inventory'} className="flex items-center gap-2.5"><Thumb kind={x.kind} /><span><span className="block">{x.name}</span><span className="block text-[11px] text-subtle">{x.loc}</span></span></Link></td>
+                <td className="py-2"><Link to={x.kind === 'mall' ? '/w/leasing' : '/w/inventory'} className="flex items-center gap-2.5"><img src={listingPhotos[x.key]?.src} alt={listingPhotos[x.key]?.alt ?? ''} className="h-10 w-10 flex-none rounded-[8px] object-cover" loading="lazy" /><span><span className="block">{x.name}</span><span className="block text-[11px] text-subtle">{x.loc}</span></span></Link></td>
                 <td className="py-2 text-[12.5px]">{x.type}</td><td className="py-2 tabular-nums">{x.units}<span className="text-subtle">/{x.of}</span></td><td className="py-2 tabular-nums">{x.cost ? lakh(x.cost) : '—'}</td>
                 <td className="py-2"><span className="flex -space-x-2">{x.leads.slice(0, 3).map(l => <span key={l.leadId} title={l.name} className="grid h-7 w-7 place-items-center rounded-full border-2 border-surface bg-sage text-[10px] font-semibold text-sage-ink">{ini(l.name)}</span>)}{x.leads.length > 3 && <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-surface bg-dark text-[10px] text-white">+{x.leads.length - 3}</span>}</span></td>
                 <td className="py-2 tabular-nums">{x.leads.length}</td>
@@ -105,10 +104,11 @@ export function Dashboard() {
           <div className="mt-1 inline-flex w-fit items-center gap-2 rounded-pill border border-line px-3 py-1 text-[20px] font-light">{num(deals)} <span className="text-xs">↗</span></div>
           <div className="flex-1" /><HalfDonut value={k.soldN} max={k.unitsN} className="mt-4 w-full" />
         </section>
-        <Link to="/w/projects" className="relative flex min-h-[260px] flex-col overflow-hidden rounded-card bg-dark p-4 text-white sm:p-5">
-          <h2 className="text-[17px] font-normal">{T.perf}</h2>
-          <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] text-white/70"><span>{T.perfSales}<b className="block text-[22px] font-light text-white">{lakh(salesQ)}</b></span><span>{T.perfSold}<b className="block text-[22px] font-light text-white">{num(Math.round(k.sold * 10) / 10)}%</b></span></div>
-          <DecoTower className="pointer-events-none absolute -bottom-2 left-1/2 h-[78%] -translate-x-1/2" />
+        <Link to="/w/projects" className="relative flex min-h-[300px] flex-col overflow-hidden rounded-card bg-dark p-4 text-white sm:p-5">
+          <img src={photos.tower.src} alt={photos.tower.alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <span className="absolute inset-0 bg-gradient-to-b from-dark via-dark/70 to-dark/10" />
+          <h2 className="relative text-[17px] font-normal">{T.perf}</h2>
+          <div className="relative mt-2 grid grid-cols-2 gap-2 text-[11px] text-white/70"><span>{T.perfSales}<b className="block text-[22px] font-light text-white">{lakh(salesQ)}</b></span><span>{T.perfSold}<b className="block text-[22px] font-light text-white">{num(Math.round(k.sold * 10) / 10)}%</b></span></div>
         </Link>
       </div>
     </div>
