@@ -29,7 +29,7 @@ export function Projects() {
   const used = (x: WbsElement) => (x.committed / (x.budget || 1)) * 100
   return (
     <>
-      <WorkbenchHeader wb="projects" actions={<Select className="!w-auto" value={pj} onChange={e => setPj(e.target.value)} options={projs.map(x => ({ value: x.project, label: `${x.project} · ${x.description}` }))} />} />
+      <WorkbenchHeader wb="projects" actions={<Select className="!w-auto max-w-full" value={pj} onChange={e => setPj(e.target.value)} options={projs.map(x => ({ value: x.project, label: `${x.project} · ${x.description}` }))} />} />
       <Grid cols={4}>
         <StatCard label={T.budget} value={lakh(b)} /><StatCard label={T.committed} value={lakh(c)} hint={`${num(Math.round(c / (b || 1) * 100))}% ${T.used.toLowerCase()}`} />
         <StatCard label={T.actual} value={lakh(a)} hint={`${T.advance}: ${lakh(adv)}`} />

@@ -71,17 +71,17 @@ export function Shell() {
       <div className="mx-auto grid max-w-[1560px] gap-4 rounded-[22px] border border-white/40 bg-panel/95 p-2.5 shadow-pop backdrop-blur-md sm:p-3.5 lg:grid-cols-[244px_minmax(0,1fr)] lg:p-5">
       <Sidebar open={menu} onClose={() => setMenu(false)} onClient={() => { setName(session.company); setClient(true) }} />
       <main className="min-w-0">
-        <header className="sticky top-1.5 z-20 mb-4 flex flex-wrap items-center gap-2 rounded-card bg-panel/90 px-1 py-1.5 backdrop-blur lg:top-7 lg:flex-nowrap">
+        <header className="sticky top-1.5 z-20 mb-4 flex flex-wrap items-center gap-2 rounded-card bg-panel/90 px-1 py-1.5 backdrop-blur xl:top-7 xl:flex-nowrap">
           <button type="button" className={`${ib} lg:hidden`} onClick={() => setMenu(true)} aria-label={S.nav.menu}><Icon name="menu" /></button>
-          <div className="min-w-0 flex-[1_1_calc(100%-150px)] lg:max-w-[300px] lg:flex-none"><b className="block truncate text-[19px] font-normal leading-tight tracking-tight">{pt.t}</b><span className="block truncate text-[11.5px] text-subtle">{pt.s}</span></div>
-          <button type="button" onClick={() => setSearch(true)} title={S.nav.search} className="order-6 inline-flex h-[36px] flex-[1_1_100%] items-center gap-2 rounded-pill border border-line bg-surface px-3.5 text-[13px] text-subtle lg:order-none lg:ml-4 lg:w-[280px] lg:flex-none"><Icon name="search" />{S.search.short}</button>
-          <span className="hidden flex-1 lg:block" />
+          <div className="min-w-0 flex-[1_1_calc(100%-150px)] xl:max-w-[300px] xl:flex-none"><b className="block truncate text-[19px] font-normal leading-tight tracking-tight">{pt.t}</b><span className="block truncate text-[11.5px] text-subtle">{pt.s}</span></div>
+          <button type="button" onClick={() => setSearch(true)} title={S.nav.search} className="order-6 inline-flex h-[36px] flex-[1_1_100%] items-center gap-2 rounded-pill border border-line bg-surface px-3.5 text-[13px] text-subtle xl:order-none xl:ml-4 xl:w-[280px] xl:flex-none"><Icon name="search" />{S.search.short}</button>
+          <span className="hidden flex-1 xl:block" />
           <Link to="/docs" className={`inline-flex h-[36px] flex-none items-center gap-1.5 rounded-pill border px-3 text-[12.5px] font-medium ${pathname === '/docs' ? 'border-dark bg-dark text-white' : 'border-line bg-surface text-ink'}`}><Icon name="doc" />{govText.ba.docs}</Link>
           <button type="button" className={`${ib} font-semibold`} onClick={() => setHelp(true)} title={S.nav.help}>?</button>
           <Link to="/w/approvals" title={S.nav.approvals} className="relative grid h-[36px] w-[36px] flex-none place-items-center rounded-full bg-dark text-white"><Icon name="bell" />{pending > 0 && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-panel bg-ok" />}</Link>
-          <Select className={`${pill} order-5 flex-[1_1_calc(50%-8px)] lg:order-none lg:max-w-[190px] lg:flex-none`} value={session.plant} onChange={e => setPlant(e.target.value)}
+          <Select className={`${pill} order-5 flex-[1_1_calc(50%-8px)] xl:order-none xl:max-w-[190px] xl:flex-none`} value={session.plant} onChange={e => setPlant(e.target.value)}
             options={[{ value: DEMO.AllPlants, label: S.nav.allPlantsConsolidated }, ...projectRows.map(p => ({ value: p.projectCode, label: `${p.projectCode} – ${p.projectName.split(' — ')[0]}` }))]} title={S.nav.project} />
-          <label className="order-5 flex flex-[1_1_calc(50%-8px)] items-center gap-2 lg:order-none lg:flex-none">
+          <label className="order-5 flex flex-[1_1_calc(50%-8px)] items-center gap-2 xl:order-none xl:flex-none">
             <span className="grid h-[36px] w-[36px] flex-none place-items-center rounded-full bg-sage text-[12px] font-semibold text-sage-ink">{session.role.split(' ').map(w => w[0]).join('').slice(0, 2)}</span>
             <span className="min-w-0 leading-tight">
               <select className="!min-h-0 max-w-[170px] border-0 bg-transparent p-0 text-[13px] font-medium text-ink focus:ring-0" value={session.role} title={S.nav.role} onChange={e => setRole(e.target.value)}>{ROLE_LIST.map(r => <option key={r} value={r}>{r}</option>)}</select>

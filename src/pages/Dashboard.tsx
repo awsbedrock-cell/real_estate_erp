@@ -86,7 +86,7 @@ export function Dashboard() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,0.5fr)_minmax(0,0.55fr)] [&>*]:min-w-0">
         <section className="rounded-card bg-surface p-4 sm:p-5 md:col-span-2 xl:col-span-1">
           <div className="mb-3 flex items-center gap-2"><h2 className="flex-1 text-[17px] font-normal">{T.listing}</h2><span className="flex w-[180px] items-center gap-1.5 rounded-pill border border-line px-2.5"><Icon name="search" className="h-3.5 w-3.5 text-subtle" /><Input value={q} onChange={e => setQ(e.target.value)} placeholder={T.search} className="!min-h-[28px] border-0 !p-0 text-xs focus:!ring-0" /></span></div>
-          <div className="overflow-x-auto"><table className="w-full text-[13px]">
+          <div className="overflow-x-auto"><table className="w-full min-w-[680px] text-[13px]">
             <thead><tr className="text-left text-[12px] text-subtle">{[T.property, T.type, T.units, T.cost, T.leads, T.viewsCol, T.status].map(h => <th key={h} className="pb-2 font-normal">{h}</th>)}</tr></thead>
             <tbody>{listing.map(x => (
               <tr key={x.key} className="border-t border-line/70">

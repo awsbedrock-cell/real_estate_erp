@@ -10,10 +10,14 @@ export interface DocEntry { type: string; no: string; ref: string; detail: strin
 export interface FiredRule { id: string; ok: boolean | 'warn'; msg: string; title: string; ts: string }
 export interface Toast { id: number; msg: string; tone: 'ok' | 'warn' | 'bad' }
 
+/** Names used by earlier builds of this demo; a browser that saved one falls back to the current brand. */
+const RETIRED_NAMES = ['Aurum Estates', 'Shalimar Corp']
+function storedCompany() { const v = persist.get('company'); return v && !RETIRED_NAMES.includes(v) ? v : brand.name }
+
 export const session = {
   role: ROLE.Superadmin as string,
   plant: DEMO.AllPlants as string,
-  company: persist.get('company') || brand.name,
+  company: storedCompany(),
   user: auth.current() as AuthUser | null,
   log: [] as LogEntry[],
   docs: [] as DocEntry[],
